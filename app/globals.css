@@ -1,0 +1,2390 @@
+@import "tailwindcss";
+
+/*
+ * OshiPump 증권 · Toss Securities PC (WTS) Design System
+ * Font Stack:
+ * - Apple (macOS / iOS / iPadOS): SF Pro (-apple-system / BlinkMacSystemFont / SF Pro Text / SF Pro Display) + Apple SD Gothic Neo
+ * - Non-Apple (Windows / Android / Linux): Inter (SF Pro geometric equivalent) + Pretendard Variable
+ */
+:root {
+  color-scheme: light;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Apple SD Gothic Neo", "Inter", "Pretendard Variable", "Pretendard", "Segoe UI", "Malgun Gothic", sans-serif;
+
+  --bg: #f2f4f6;
+  --panel: #ffffff;
+  --subtle: #f2f4f6;
+  --pill-active: #ffffff;
+  --hover: #f2f4f6;
+  --active-row: #eef5ff;
+  --border: #e5e8eb;
+  --border-soft: #f0f2f5;
+
+  --ink: #191f28;
+  --ink-2: #4e5968;
+  --muted: #8b95a1;
+
+  --blue: #3182f6;
+  --blue-text: #1b64da;
+  --blue-soft: rgba(49, 130, 246, 0.1);
+  --blue-hover: #1b64da;
+
+  --rise: #f04452;
+  --rise-soft: rgba(240, 68, 82, 0.1);
+  --rise-hover: #e03140;
+
+  --fall: #3182f6;
+  --fall-soft: rgba(49, 130, 246, 0.1);
+
+  --shadow-card: 0 1px 2px rgba(25, 31, 40, 0.04);
+  --shadow-float: 0 12px 32px rgba(25, 31, 40, 0.12);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101013;
+  --panel: #17171c;
+  --subtle: #22222a;
+  --pill-active: #32323e;
+  --hover: #262630;
+  --active-row: rgba(69, 147, 252, 0.18);
+  --border: #2e2e38;
+  --border-soft: #24242d;
+
+  --ink: #f2f4f6;
+  --ink-2: #c5cdd6;
+  --muted: #8b95a1;
+
+  --blue: #58a0ff;
+  --blue-text: #7db7ff;
+  --blue-soft: rgba(88, 160, 255, 0.18);
+  --blue-hover: #3182f6;
+
+  --rise: #ff5c6c;
+  --rise-soft: rgba(255, 92, 108, 0.18);
+  --rise-hover: #f04452;
+
+  --fall: #58a0ff;
+  --fall-soft: rgba(88, 160, 255, 0.18);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  font-feature-settings: "tnum" on;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.rise {
+  color: var(--rise);
+}
+.fall {
+  color: var(--fall);
+}
+.toss-muted-xs {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.spin {
+  animation: spin 1.1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Header */
+.toss-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.toss-header-inner {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.toss-header-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.toss-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.toss-logo-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--blue);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.toss-logo-text {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.toss-logo-text b {
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.toss-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toss-nav button {
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.toss-nav button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.toss-nav button.active {
+  color: var(--ink);
+  font-weight: 700;
+  background: var(--subtle);
+}
+
+/* Global Search Bar */
+.toss-global-search {
+  position: relative;
+  flex: 1;
+  max-width: 420px;
+}
+
+.toss-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--subtle);
+  border: 1px solid transparent;
+  color: var(--muted);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.toss-search-box:focus-within {
+  border-color: var(--blue);
+  background: var(--panel);
+}
+
+.toss-search-box input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.toss-search-box input::placeholder {
+  color: var(--muted);
+}
+
+.toss-search-clear {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--ink-2);
+  display: grid;
+  place-items: center;
+}
+
+.toss-kbd {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.toss-search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  z-index: 60;
+}
+
+.toss-search-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.toss-search-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  text-align: left;
+  transition: background 0.12s;
+}
+
+.toss-search-item:hover {
+  background: var(--hover);
+}
+
+.toss-search-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.toss-search-meta b {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toss-search-meta small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.toss-search-price {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.toss-search-price b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.toss-search-price span {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.toss-search-empty {
+  padding: 18px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Header Right Controls */
+.toss-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toss-sim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--blue);
+  background: var(--blue-soft);
+  white-space: nowrap;
+}
+
+.toss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.toss-btn.sm {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.toss-btn.ghost {
+  background: var(--subtle);
+  color: var(--ink-2);
+}
+
+.toss-btn.ghost:hover:not(:disabled) {
+  background: var(--border);
+  color: var(--ink);
+}
+
+.toss-btn.primary-soft {
+  background: var(--blue-soft);
+  color: var(--blue-text);
+}
+
+.toss-btn.primary-soft:hover:not(:disabled) {
+  background: var(--blue);
+  color: #fff;
+}
+
+.toss-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--subtle);
+  transition: background 0.15s, color 0.15s;
+}
+
+.toss-icon-btn:hover {
+  background: var(--border);
+  color: var(--ink);
+}
+
+/* Slim Index Bar */
+.toss-index-bar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.toss-index-inner {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 0 20px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.toss-indices {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.toss-indices::-webkit-scrollbar {
+  display: none;
+}
+
+.toss-index-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.12s;
+}
+
+.toss-index-item:hover,
+.toss-index-item.active {
+  background: var(--subtle);
+}
+
+.toss-index-item .idx-name {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.toss-index-item .idx-val {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.toss-index-item .idx-chg {
+  font-weight: 600;
+}
+
+.toss-index-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.toss-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #20c997;
+}
+
+/* Main 3-Column WTS Workspace */
+.toss-workspace {
+  max-width: 1560px;
+  margin: 16px auto 28px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px 344px;
+  gap: 14px;
+  align-items: start;
+}
+
+.toss-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.toss-order-col,
+.toss-rail-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 72px;
+  min-width: 0;
+}
+
+.toss-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+/* Avatars & Tags */
+.toss-avatar {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--avatar), var(--ink) 28%);
+  background: color-mix(in srgb, var(--avatar) 16%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--avatar) 26%, transparent);
+}
+
+.toss-avatar.has-img {
+  background: var(--subtle);
+  border-color: var(--border);
+}
+
+.toss-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.toss-avatar.sm {
+  width: 34px;
+  height: 34px;
+  font-size: 11px;
+}
+
+.toss-avatar.lg {
+  width: 46px;
+  height: 46px;
+  font-size: 15px;
+}
+
+.toss-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  letter-spacing: 0.01em;
+}
+
+.toss-pill-tag.debut {
+  background: var(--rise-soft);
+  color: var(--rise);
+}
+
+.toss-pill-tag.auto {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.toss-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  letter-spacing: 0.01em;
+}
+.toss-tier-badge.tier-s {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+.toss-tier-badge.tier-a {
+  background: var(--rise-soft);
+  color: var(--rise);
+}
+.toss-tier-badge.tier-b {
+  background: var(--blue-soft);
+  color: var(--blue-text);
+}
+.toss-tier-badge.tier-c,
+.toss-tier-badge.tier-d {
+  background: var(--subtle);
+  color: var(--ink-2);
+}
+html[data-theme="dark"] .toss-tier-badge.tier-s {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
+}
+
+/* Stock Detail Card */
+.toss-stock-card {
+  padding: 22px 24px 20px;
+}
+
+.toss-stock-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.toss-stock-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.toss-stock-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.toss-stock-title-row h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.toss-stock-ticker {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.toss-stock-group {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--subtle);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.toss-stock-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.plat-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  background: var(--pc, var(--blue));
+}
+
+.toss-plat-chip,
+.toss-plat-mini {
+  --pc: #e12d39;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.toss-plat-chip.chzzk,
+.toss-plat-mini.chzzk,
+.plat-dot.chzzk {
+  --pc: #00c471;
+  background-color: transparent;
+}
+.plat-dot.chzzk {
+  background: #00c471;
+}
+.toss-plat-chip.soop,
+.toss-plat-mini.soop,
+.plat-dot.soop {
+  --pc: #3182f6;
+}
+.plat-dot.soop {
+  background: #3182f6;
+}
+.toss-plat-chip.cime,
+.toss-plat-mini.cime,
+.plat-dot.cime {
+  --pc: #9747ff;
+}
+.plat-dot.cime {
+  background: #9747ff;
+}
+.plat-dot.youtube {
+  background: #e12d39;
+}
+
+.toss-plat-chip {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--subtle);
+  color: var(--ink-2);
+  transition: background 0.12s, color 0.12s;
+}
+
+.toss-plat-chip:hover {
+  background: var(--border);
+  color: var(--ink);
+}
+
+.toss-fav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--subtle);
+  color: var(--ink-2);
+  transition: all 0.15s;
+}
+
+.toss-fav-btn:hover {
+  background: var(--border);
+}
+
+.toss-fav-btn.active {
+  background: var(--rise-soft);
+  color: var(--rise);
+}
+
+/* Price Hero */
+.toss-price-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.toss-price-num {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.toss-price-num strong {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.toss-price-num span {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.toss-price-delta {
+  margin-top: 5px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toss-price-delta span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.toss-price-delta b {
+  font-weight: 600;
+}
+
+.toss-mini-metrics {
+  display: flex;
+  gap: 20px;
+}
+
+.toss-mini-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.toss-mini-metrics span {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.toss-mini-metrics b {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.toss-debut-notice {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--rise-soft);
+  color: var(--rise);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Chart Toolbar & SVG */
+.toss-chart-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 8px;
+}
+
+.toss-range-pills,
+.toss-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--subtle);
+}
+
+.toss-range-pills button,
+.toss-mode-switch button {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: all 0.12s;
+}
+
+.toss-range-pills button[aria-pressed="true"],
+.toss-mode-switch button[aria-pressed="true"] {
+  background: var(--pill-active);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.chartbox {
+  position: relative;
+  min-height: 255px;
+  display: grid;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: 290px;
+  touch-action: pan-y;
+}
+
+.gridline {
+  stroke: var(--border-soft);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-baseline {
+  stroke: var(--muted);
+  stroke-width: 1;
+  opacity: 0.45;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-crosshair {
+  stroke: var(--muted);
+  stroke-width: 1;
+  opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-label {
+  fill: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-scrubber {
+  position: absolute;
+  left: 8px;
+  bottom: 0;
+  opacity: 0;
+  width: calc(100% - 16px);
+  pointer-events: none;
+}
+
+.chart-scrubber:focus-visible {
+  opacity: 1;
+}
+
+.chart-tip {
+  position: absolute;
+  top: 8px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--panel);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  pointer-events: none;
+  box-shadow: var(--shadow-float);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-tip span {
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+/* Bonding Curve Strip */
+.toss-curve-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.toss-curve-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.toss-curve-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.toss-curve-meta b {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.toss-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--subtle);
+  overflow: hidden;
+}
+
+.toss-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.toss-progress-fill.rise {
+  background: linear-gradient(90deg, #ff7b86, #f04452);
+}
+
+.toss-progress-fill.fall {
+  background: linear-gradient(90deg, #6ba8ff, #3182f6);
+}
+
+/* Detail Tabs Card */
+.toss-detail-card {
+  overflow: hidden;
+}
+
+.toss-underline-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.toss-underline-tabs button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.toss-underline-tabs button:hover {
+  color: var(--ink);
+}
+
+.toss-underline-tabs button[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.toss-underline-tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 99px;
+  background: var(--ink);
+}
+
+.toss-tab-body {
+  padding: 18px 22px 22px;
+}
+
+.toss-feed-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.toss-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.toss-pill-group button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--subtle);
+  transition: all 0.12s;
+}
+
+.toss-pill-group button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.toss-feed-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toss-video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.toss-video-card {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--panel);
+  transition: transform 0.14s, border-color 0.14s;
+}
+
+.toss-video-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.toss-thumb {
+  aspect-ratio: 16 / 9;
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--avatar);
+  background: color-mix(in srgb, var(--avatar) 12%, var(--subtle));
+  overflow: hidden;
+}
+
+.toss-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.toss-thumb-out {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  padding: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(25, 31, 40, 0.72);
+  color: #fff;
+}
+
+.toss-video-info {
+  padding: 10px 11px 12px;
+}
+
+.toss-video-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.toss-sig-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--subtle);
+  color: var(--ink-2);
+}
+
+.toss-sig-badge.bullish {
+  background: var(--rise-soft);
+  color: var(--rise);
+}
+
+.toss-sig-badge.bearish {
+  background: var(--fall-soft);
+  color: var(--fall);
+}
+
+.toss-video-info h3 {
+  margin: 0 0 5px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.38;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.toss-video-info small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Signal Tab */
+.toss-signal-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--subtle);
+}
+
+.toss-signal-score strong {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--blue);
+}
+
+.toss-signal-score span {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.toss-signal-copy {
+  flex: 1;
+  min-width: 200px;
+}
+
+.toss-signal-copy p {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.toss-signal-copy small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.toss-signal-note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* Portfolio Tab */
+.toss-portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.toss-portfolio-grid > div {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.toss-portfolio-grid span {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.toss-portfolio-grid strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.toss-table-wrap {
+  overflow-x: auto;
+}
+
+.toss-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.toss-table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.toss-table td {
+  padding: 11px 10px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.toss-table tbody tr {
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.toss-table tbody tr:hover {
+  background: var(--hover);
+}
+
+.toss-td-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Community Tab */
+.toss-community-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.toss-community-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toss-post {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--subtle);
+}
+
+.toss-post-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--avatar), var(--ink) 25%);
+  background: color-mix(in srgb, var(--avatar) 18%, var(--panel));
+}
+
+.toss-post-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.toss-post-meta b {
+  font-size: 13px;
+}
+
+.toss-post-meta span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.toss-post-body p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.toss-empty-box {
+  padding: 28px 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Column 2: Order Ticket (Signature Toss Securities PC Panel) */
+.toss-order-card,
+.toss-my-pos-card,
+.toss-debut-card {
+  padding: 18px;
+}
+
+.toss-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.toss-card-head h2,
+.toss-card-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.toss-text-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.toss-order-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 11px;
+  background: var(--subtle);
+  margin-bottom: 14px;
+}
+
+.toss-order-tabs button {
+  height: 36px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: all 0.14s;
+}
+
+.toss-order-tabs button.buy.active,
+.toss-order-tabs button.buy[aria-pressed="true"] {
+  background: var(--pill-active);
+  color: var(--rise);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.toss-order-tabs button.sell.active,
+.toss-order-tabs button.sell[aria-pressed="true"] {
+  background: var(--pill-active);
+  color: var(--fall);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.toss-order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toss-order-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.toss-order-row span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.toss-order-row b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.toss-order-row.total strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.toss-qty-field {
+  margin-top: 2px;
+}
+
+.toss-qty-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+
+.toss-qty-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 6px 0 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  background: var(--panel);
+  transition: border-color 0.15s;
+}
+
+.toss-qty-box:focus-within {
+  border-color: var(--blue);
+}
+
+.toss-qty-box input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+}
+
+.toss-qty-box input::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+.toss-qty-unit {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.toss-stepper {
+  display: flex;
+  gap: 2px;
+}
+
+.toss-stepper button {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--subtle);
+  color: var(--ink-2);
+  display: grid;
+  place-items: center;
+}
+
+.toss-stepper button:hover {
+  background: var(--border);
+  color: var(--ink);
+}
+
+.toss-pct-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.toss-pct-grid button {
+  height: 30px;
+  border-radius: 8px;
+  background: var(--subtle);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: background 0.12s, color 0.12s;
+}
+
+.toss-pct-grid button:hover {
+  background: var(--border);
+  color: var(--ink);
+}
+
+.toss-order-divider {
+  height: 1px;
+  background: var(--border-soft);
+  margin: 4px 0;
+}
+
+.toss-order-cta {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 4px;
+  transition: background 0.14s, transform 0.08s;
+}
+
+.toss-order-cta:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.toss-order-cta.buy {
+  background: var(--rise);
+}
+
+.toss-order-cta.buy:hover:not(:disabled) {
+  background: var(--rise-hover);
+}
+
+.toss-order-cta.sell {
+  background: var(--fall);
+}
+
+.toss-order-cta.sell:hover:not(:disabled) {
+  background: var(--blue-hover);
+}
+
+.toss-order-feedback {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.toss-order-disclaimer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* My Position & Debut Cards */
+.toss-pos-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toss-pos-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toss-pos-empty span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.toss-pos-empty b {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.toss-pos-empty small {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.toss-debut-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toss-debut-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 6px;
+  border-radius: 10px;
+  text-align: left;
+  transition: background 0.12s;
+}
+
+.toss-debut-row:hover {
+  background: var(--hover);
+}
+
+.toss-debut-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.toss-debut-info b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toss-debut-info small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toss-debut-row > span:last-child {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Column 3: Far-Right Live Ranking & Watchlist Rail */
+.toss-rail-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.toss-rail-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.toss-rail-tabs button {
+  position: relative;
+  padding: 10px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.toss-rail-tabs button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.toss-rail-tabs button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 99px;
+}
+
+.toss-rail-controls {
+  padding: 10px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.toss-rail-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: var(--subtle);
+  color: var(--muted);
+}
+
+.toss-rail-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.toss-rail-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.toss-rail-filters select {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.toss-rail-list {
+  max-height: 580px;
+  overflow-y: auto;
+  padding: 6px;
+  scrollbar-width: thin;
+}
+
+.toss-stock-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 20px 32px minmax(0, 1fr) 44px auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px;
+  border-radius: 11px;
+  text-align: left;
+  transition: background 0.12s;
+}
+
+.toss-stock-row:hover {
+  background: var(--hover);
+}
+
+.toss-stock-row[aria-pressed="true"] {
+  background: var(--active-row);
+}
+
+.toss-rank {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.toss-rank.top {
+  color: var(--blue);
+}
+
+.toss-row-name {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.toss-row-name b {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.toss-name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toss-row-name small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spark {
+  width: 44px;
+  height: 20px;
+}
+
+.toss-row-price {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.toss-row-price b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.toss-row-price span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.toss-rail-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.toss-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toss-pager button {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--subtle);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.toss-pager b {
+  font-size: 12px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Footer */
+.toss-footer {
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.toss-footer-inner {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.toss-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.toss-footer-left p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.toss-footer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* Dialog */
+.toss-dialog {
+  position: fixed;
+  margin: auto;
+  width: min(460px, calc(100% - 28px));
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+}
+
+.toss-dialog::backdrop {
+  background: rgba(16, 16, 19, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.toss-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.toss-dialog-head h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.toss-dialog-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.toss-dialog-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--subtle);
+  margin-bottom: 14px;
+}
+
+.toss-dialog-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.toss-dialog-tabs button[aria-pressed="true"] {
+  background: var(--pill-active);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.toss-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.toss-dialog-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.toss-dialog-form input,
+.toss-dialog-form select {
+  margin-top: 6px;
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.toss-dialog-form input:focus,
+.toss-dialog-form select:focus {
+  border-color: var(--blue);
+  outline: none;
+}
+
+.toss-dialog-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--subtle);
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.toss-dialog-error {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rise);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1280px) {
+  .toss-workspace {
+    grid-template-columns: minmax(0, 1fr) 310px;
+  }
+  .toss-rail-col {
+    grid-column: 1 / -1;
+    position: static;
+  }
+  .toss-rail-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    max-height: 360px;
+  }
+}
+
+@media (max-width: 920px) {
+  .toss-nav {
+    display: none;
+  }
+  .toss-sim-badge {
+    display: none;
+  }
+  .toss-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 14px;
+  }
+  .toss-order-col {
+    position: static;
+  }
+  .toss-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .toss-portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .toss-rail-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .toss-header-inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .toss-global-search {
+    display: none;
+  }
+  .toss-index-inner {
+    padding: 0 12px;
+  }
+  .toss-index-status {
+    display: none;
+  }
+  .toss-stock-card {
+    padding: 16px;
+  }
+  .toss-price-num strong {
+    font-size: 26px;
+  }
+  .toss-mini-metrics {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .toss-mini-metrics > div {
+    text-align: left;
+  }
+  .toss-video-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================
+ * Christmas / Winter Edition Theme
+ * ================================ */
+html[data-season="christmas"] {
+  --bg: #f3f6f9;
+  --xmas-pine: #157a47;
+  --xmas-pine-soft: rgba(21, 122, 71, 0.11);
+  --xmas-holly: #e03140;
+  --xmas-gold: #c98a18;
+  --xmas-gold-soft: rgba(201, 138, 24, 0.14);
+}
+
+html[data-season="christmas"] body {
+  background:
+    radial-gradient(ellipse 80% 340px at 50% 0, rgba(21, 122, 71, 0.065), transparent 70%),
+    radial-gradient(ellipse 50% 240px at 85% 0, rgba(224, 49, 64, 0.055), transparent 70%),
+    var(--bg);
+}
+
+html[data-theme="dark"][data-season="christmas"] {
+  --bg: #0c1219;
+  --panel: #131b25;
+  --subtle: #1b2634;
+  --pill-active: #273649;
+  --hover: #1e2a39;
+  --active-row: rgba(21, 122, 71, 0.22);
+  --border: #243344;
+  --border-soft: #1b2735;
+  --xmas-pine: #34d389;
+  --xmas-pine-soft: rgba(52, 211, 137, 0.16);
+  --xmas-holly: #ff5c6c;
+  --xmas-gold: #f5c04f;
+  --xmas-gold-soft: rgba(245, 192, 79, 0.18);
+}
+
+html[data-theme="dark"][data-season="christmas"] body {
+  background:
+    radial-gradient(ellipse 75% 360px at 50% 0, rgba(52, 211, 137, 0.09), transparent 70%),
+    radial-gradient(ellipse 45% 240px at 82% 0, rgba(255, 92, 108, 0.08), transparent 70%),
+    var(--bg);
+}
+
+.xmas-ribbon {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #e03140 0%,
+    #e03140 28%,
+    #e0a426 48%,
+    #157a47 72%,
+    #157a47 100%
+  );
+}
+
+.toss-logo-mark.xmas {
+  background: linear-gradient(135deg, #168049 0%, #0f5f36 100%);
+  box-shadow: 0 2px 8px rgba(21, 122, 71, 0.28);
+}
+
+html[data-season="christmas"] .toss-logo-text b {
+  color: var(--xmas-holly);
+}
+
+.xmas-logo-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+  background: var(--xmas-gold-soft);
+  color: var(--xmas-gold);
+}
+
+.toss-icon-btn.xmas-active {
+  background: var(--xmas-pine-soft);
+  color: var(--xmas-pine);
+}
+
+.toss-icon-btn.xmas-active:hover {
+  background: var(--xmas-pine);
+  color: #fff;
+}
+
+.xmas-season-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--xmas-pine-soft);
+  color: var(--xmas-pine);
+  margin-right: 4px;
+}
+
+html[data-season="christmas"] .toss-sim-badge {
+  background: var(--xmas-pine-soft);
+  color: var(--xmas-pine);
+}
+
+html[data-season="christmas"] .toss-rank.top {
+  color: var(--xmas-holly);
+}
+
+html[data-season="christmas"] .toss-card {
+  box-shadow: 0 2px 8px rgba(15, 35, 55, 0.045);
+}
+
+/* Subtle non-intrusive snowfall */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 45;
+}
+
+.xmas-flake {
+  position: absolute;
+  top: -24px;
+  color: #93b8dc;
+  user-select: none;
+  will-change: transform;
+  animation: xmas-fall linear infinite;
+}
+
+html[data-theme="dark"] .xmas-flake {
+  color: #dcecff;
+}
+
+@keyframes xmas-fall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-12px, 105vh, 0) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-flake {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Non-intrusive Google AdSense Slots */
+.toss-ad-wrap {
+  padding: 12px 14px;
+  border-style: dashed;
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--panel) 88%, var(--subtle));
+  box-shadow: none;
+}
+
+.toss-ad-card {
+  min-height: 100px;
+}
+
+.toss-ad-horizontal {
+  min-height: 90px;
+}
+
+.toss-ad-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.toss-ad-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--subtle);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.toss-ad-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+  padding: 12px 8px;
+  border-radius: 10px;
+  background: var(--subtle);
+  color: var(--muted);
+}
+
+.toss-ad-placeholder b {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.toss-ad-placeholder small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.toss-ad-placeholder code {
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}

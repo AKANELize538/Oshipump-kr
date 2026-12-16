@@ -1,0 +1,565 @@
+[
+  {
+    "id": "kr-dongria",
+    "ticker": "DONGRIA",
+    "name": "동그리아",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#5477B5",
+    "base": 385,
+    "target": 90,
+    "platforms": {
+      "chzzk": "991bdaa4d7beecac608b83d6fd986989"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjA5MDRfMTE5/MDAxNzg4NTAwMTQxNDI1.YLipDEx4xRrIqb2WpeyiKnSuBIeL1WgUcuYN5oJwghUg.Oi5WGUXSpRY1rkEAfVF_czs1CjQWJYtc3pIK66qu9_Ag.PNG/image.png",
+    "followers": 676,
+    "tier": "D"
+  },
+  {
+    "id": "kr-anoka",
+    "ticker": "ANOKA",
+    "name": "아노카",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#5477B5",
+    "base": 309,
+    "target": 85,
+    "platforms": {
+      "chzzk": "5b19828e150f89227aba631755138bd1"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjA4MjZfMjk2/MDAxNzg3NjczMjg0MjQy.OThlyzMuLLhvP-kw4Kq911bVYh8PmzZ3TMeGBE8FzKYg.XTmpAuQ8ldjpzqNdS5hWvZRJPqTESu_mvKYEV3sn6JIg.PNG/image.png",
+    "followers": 460,
+    "tier": "D"
+  },
+  {
+    "id": "kr-birarang",
+    "ticker": "BIRARANG",
+    "name": "비라랑",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#D77A3D",
+    "base": 366,
+    "target": 82,
+    "platforms": {
+      "chzzk": "711ecca2bffb7ce172713a0185ebecd1"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjA4MDNfMjA0/MDAxNzg1NzI5OTIwODA5.3_uwjaKRDelVTs5Ny9_oRI93gl15B0jZXVM70q0ReHQg.oUh8GHj87ZqrlIcDsTwF8Wr7R0Tn18brUlfRd6emo7Ug.PNG/image.png",
+    "followers": 665,
+    "tier": "D"
+  },
+  {
+    "id": "kr-seowol",
+    "ticker": "SEOWOL",
+    "name": "홍서월",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#8E67C7",
+    "base": 1130,
+    "target": 91,
+    "platforms": {
+      "chzzk": "227b431ef15d1085ba29f54b8a7048fd"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNDA0MjhfMTIy/MDAxNzE0MjgyMTU5MDYz.Ag0z8UarJBBa9HnTuBbbo_3QEb-SpbKAQqQdwT4z5Ysg.wcfkrLOujGzPTXwVeDhZAlP5Upy338mKMq9Hkv-cyJwg.PNG/E128BF5D-F660-408F-8D32-3D39E2C7433C-1714282158.png",
+    "followers": 7206,
+    "tier": "C"
+  },
+  {
+    "id": "kr-doryuna",
+    "ticker": "DORYUNA",
+    "name": "도륜아",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#8E67C7",
+    "base": 249,
+    "target": 91,
+    "platforms": {
+      "chzzk": "e41faf338949b0967b3d104df5339574"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNTA2MjBfNzUg/MDAxNzUwMzg5OTgxNzcw.1sbscx0xtw0K7cZ7gUyVQTOmJrSbGyb5uENckQ1jxMog.1U-SCmTBWc0Bl2X9EBqR_bm1AvtPZrOvWB6YLl-VSfAg.PNG/20250620-120840-5-VSeeFace.png",
+    "followers": 182,
+    "tier": "D"
+  },
+  {
+    "id": "kr-neferia",
+    "ticker": "NEFERIA",
+    "name": "네페리아",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#408D9E",
+    "base": 196,
+    "target": 93,
+    "platforms": {
+      "chzzk": "bda0f2e37180562d2a444dde5b2b1ec8"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjA1MjJfMjQx/MDAxNzc5NDEzNjA1MDUx.jxS8oXI_EEUOYuM_j2EBDrXOkTRicSV51XmCrranTqEg.l-3aaqJ2lb_sLxUKT1IWoqs__x0SEf1JKxz1m4ZweAwg.JPEG/image.jpg",
+    "followers": 96,
+    "tier": "D"
+  },
+  {
+    "id": "kr-bifora",
+    "ticker": "BIFORA",
+    "name": "비포라",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#9C6298",
+    "base": 242,
+    "target": 90,
+    "platforms": {
+      "chzzk": "8cc2e655046eb3b10da2fb66bbbe5348"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjEwMjdfMTQ1/MDAxNzkzMDcyNjgzMTI1.XxYY6o6yxBHzhnIVCuz09mWuGb5-5jiTaaO9pwqWK4og.3Fj34uyXR4oNkLimXDLDxx0SnEKEd68kd43sVqM4qfgg.PNG/image.png",
+    "followers": 189,
+    "tier": "D"
+  },
+  {
+    "id": "kr-tachi",
+    "ticker": "TACHI",
+    "name": "타치",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#9C6298",
+    "base": 256,
+    "target": 84,
+    "platforms": {
+      "chzzk": "19b3db4967fceb0c7a3cb1ddcabcfca3"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjA4MzFfMTAz/MDAxNzg4MTQwMDgxODQz.u2c7S7JOwI5PB5pF3Pe8zH39TVMjnnPpeDKKSQYpzPwg.mW78kx-MA5315mA7lnb-DvLZoniXUuWRT0g_DpaPPMYg.PNG/image.png",
+    "followers": 231,
+    "tier": "D"
+  },
+  {
+    "id": "kr-saku",
+    "ticker": "SAKU",
+    "name": "크로노 사쿠",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#9C6298",
+    "base": 237,
+    "target": 94,
+    "platforms": {
+      "chzzk": "63c979f27be5a69d6f92320e3f851bf8"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjAxMzFfMjAy/MDAxNzY5ODQzOTM0MDM4.WQHFkwMoi7hv8xBTlXGJbGYEXtmjy1fnsi-e2dNBJ8Ug.pVXklQ7gHF1cYl6-VXR9VE4NfcGY-rboxwZScCe24mwg.PNG/image.png",
+    "followers": 159,
+    "tier": "D"
+  },
+  {
+    "id": "kr-omyo",
+    "ticker": "OMYO",
+    "name": "오묘짱",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#D77A3D",
+    "base": 676,
+    "target": 91,
+    "platforms": {
+      "chzzk": "2a07d25a13417ef9bfc454df97e94818"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjExMTBfMjI1/MDAxNzk0MzEyNDY3Njgz.oLzMZJlQbXyazgZ1wb9kkL-xTOKfLCcXVY60rdDFgmkg.m0MJ_v4y6zW86r1lLlGyukzmc5ZWRwJNBANYnhYjs7kg.PNG/image.png",
+    "followers": 990,
+    "tier": "D"
+  },
+  {
+    "id": "UCaD4O_WRztQnC6qquctbBmQ",
+    "ticker": "NEMU",
+    "name": "네무 of HANAVI",
+    "group": "하나비",
+    "kind": "team",
+    "color": "#9C6298",
+    "base": 1963,
+    "target": 84,
+    "platforms": {
+      "cime": "nemuhanavi",
+      "youtube": "UCaD4O_WRztQnC6qquctbBmQ"
+    },
+    "avatar": "https://streaming.cf.ci.me/assets/service/1785680820446-Bzl1CnyS0jyOx79bs_dRn.jpg",
+    "followers": 12600,
+    "tier": "C"
+  },
+  {
+    "id": "UCzLzuJ05rU8WJX1TECYRHew",
+    "ticker": "MIRAI",
+    "name": "미라이 of HANAVI",
+    "group": "하나비",
+    "kind": "team",
+    "color": "#D77A3D",
+    "base": 3169,
+    "target": 89,
+    "platforms": {
+      "cime": "miraihanavi",
+      "youtube": "UCzLzuJ05rU8WJX1TECYRHew"
+    },
+    "avatar": "https://streaming.cf.ci.me/assets/service/1785750294542-DOphfvF5pws9-DW8twb8h.jpg",
+    "followers": 16154,
+    "tier": "B"
+  },
+  {
+    "id": "UCfZCd_qYZJ2i89YOF6g-25g",
+    "ticker": "CHERII",
+    "name": "체리 of HANAVI",
+    "group": "하나비",
+    "kind": "team",
+    "color": "#9C6298",
+    "base": 358,
+    "target": 92,
+    "platforms": {
+      "cime": "cheriihanavi",
+      "youtube": "UCfZCd_qYZJ2i89YOF6g-25g"
+    },
+    "avatar": "https://streaming.cf.ci.me/assets/service/1785750047803-8a4FXJHuqZ46JB0Qhm3PR.jpg",
+    "followers": 282,
+    "tier": "D"
+  },
+  {
+    "id": "UCmKSw4ZQr_8JI7pAL8cY1hg",
+    "ticker": "AELLA",
+    "name": "엘라 of HANAVI",
+    "group": "하나비",
+    "kind": "team",
+    "color": "#437ED3",
+    "base": 2481,
+    "target": 84,
+    "platforms": {
+      "cime": "aellahanavi",
+      "youtube": "UCmKSw4ZQr_8JI7pAL8cY1hg"
+    },
+    "avatar": "https://streaming.cf.ci.me/assets/service/1785750059335-WohhG8BB2L7N51FMFfp1h.jpg",
+    "followers": 18800,
+    "tier": "C"
+  },
+  {
+    "id": "UC_LcrDZG1Mm1EbiSmhdcGQw",
+    "ticker": "SENAH",
+    "name": "세나 of HANAVI",
+    "group": "하나비",
+    "kind": "team",
+    "color": "#408D9E",
+    "base": 3369,
+    "target": 84,
+    "platforms": {
+      "cime": "senahhanavi",
+      "youtube": "UC_LcrDZG1Mm1EbiSmhdcGQw"
+    },
+    "avatar": "https://streaming.cf.ci.me/assets/service/1785750337541-qpCIK0NftIs_GBbAHrTYu.jpg",
+    "followers": 18574,
+    "tier": "B"
+  },
+  {
+    "id": "UCog2Ct-LHsXuy9AQ4l-o9HA",
+    "ticker": "NINO",
+    "name": "니노 선데이",
+    "group": "스코시즘",
+    "kind": "team",
+    "color": "#34A98F",
+    "base": 369,
+    "target": 93,
+    "platforms": {
+      "cime": "ninosunday",
+      "youtube": "UCog2Ct-LHsXuy9AQ4l-o9HA"
+    },
+    "avatar": "https://yt3.ggpht.com/Q6O9OchF0BYQnT8TXElbNxWrKtckiPTEFKpoXf4C1tn2iQGlmBo8SqZTFaqWi6Jz3U2nU84ixkc=s68-c-k-c0x00ffffff-no-rj",
+    "followers": 303,
+    "tier": "D"
+  },
+  {
+    "id": "UCUMKh_hyaMj3F4Si1T-zXJA",
+    "ticker": "IRO",
+    "name": "이로 클라우드",
+    "group": "스코시즘",
+    "kind": "team",
+    "color": "#437ED3",
+    "base": 369,
+    "target": 91,
+    "platforms": {
+      "cime": "irocloud",
+      "youtube": "UCUMKh_hyaMj3F4Si1T-zXJA"
+    },
+    "avatar": "https://streaming.cf.ci.me/assets/service/1773382693838-oB7OSXC0AExAUxCSzqLM2.png",
+    "followers": 286,
+    "tier": "D"
+  },
+  {
+    "id": "UCrOAVNbR8vAAo7SZUfkVjhQ",
+    "ticker": "OTO",
+    "name": "오토 레이니",
+    "group": "스코시즘",
+    "kind": "team",
+    "color": "#D77A3D",
+    "base": 372,
+    "target": 89,
+    "platforms": {
+      "cime": "otorainy",
+      "youtube": "UCrOAVNbR8vAAo7SZUfkVjhQ"
+    },
+    "avatar": "https://yt3.ggpht.com/vPA5Uur1i8_5wjqTOVsVa5zjrstnUTnuJsS9m0IBjQ3YNpHP2_pY8AKXxI-pBl3PUmTw8WDN=s68-c-k-c0x00ffffff-no-rj",
+    "followers": 303,
+    "tier": "D"
+  },
+  {
+    "id": "UCRQU85B3ux0lzGHWByEWAfw",
+    "ticker": "ROBO",
+    "name": "로보 프로스터",
+    "group": "스코시즘",
+    "kind": "team",
+    "color": "#8E67C7",
+    "base": 5862,
+    "target": 94,
+    "platforms": {
+      "cime": "robofrostor",
+      "youtube": "UCRQU85B3ux0lzGHWByEWAfw"
+    },
+    "avatar": "https://streaming.cf.ci.me/assets/service/1773303358105-oUc_1a-H-TeKz7V3lb5LC.png",
+    "followers": 72200,
+    "tier": "B"
+  },
+  {
+    "id": "UCkKWdIjkuzpcCJJ-dbh-L4w",
+    "ticker": "KOYO",
+    "name": "코요 템페스트",
+    "group": "스코시즘",
+    "kind": "team",
+    "color": "#408D9E",
+    "base": 5229,
+    "target": 89,
+    "platforms": {
+      "cime": "koyotempest",
+      "youtube": "UCkKWdIjkuzpcCJJ-dbh-L4w"
+    },
+    "avatar": "https://streaming.cf.ci.me/assets/service/1773316882234-0nYyiyMw0azSW72z3TKB9.png",
+    "followers": 56400,
+    "tier": "B"
+  },
+  {
+    "id": "UCpGYwqMH8n0zs2wxfe_EEsg",
+    "ticker": "SULPYO",
+    "name": "캐니즈 설표",
+    "group": "캐니즈",
+    "kind": "small",
+    "color": "#9C6298",
+    "base": 3005,
+    "target": 94,
+    "platforms": {
+      "cime": "canniz_sulpyo",
+      "youtube": "UCpGYwqMH8n0zs2wxfe_EEsg"
+    },
+    "avatar": "https://streaming.cf.ci.me/assets/service/1786544187040-M3FuKNSUaxtQxJnx25IPw.png",
+    "followers": 16154,
+    "tier": "B"
+  },
+  {
+    "id": "UCnsL4EdrsKem8kwG3qa0Z9w",
+    "ticker": "CHURO",
+    "name": "캐니즈 츄로",
+    "group": "캐니즈",
+    "kind": "small",
+    "color": "#8E67C7",
+    "base": 375,
+    "target": 84,
+    "platforms": {
+      "cime": "churo",
+      "youtube": "UCnsL4EdrsKem8kwG3qa0Z9w"
+    },
+    "avatar": "https://yt3.googleusercontent.com/2ciG6tgKMK5jyT4mrr16aV9m9B5NUHP07Qkd30nyqpulw1pLxy_8vEUWO1Der4giERda8xnJfrE=s900-c-k-c0x00ffffff-no-rj",
+    "followers": 591,
+    "tier": "D"
+  },
+  {
+    "id": "UCOhbuJ4jLBdzNtCsOE3H27A",
+    "ticker": "INE",
+    "name": "아이네",
+    "group": "이세계아이돌",
+    "kind": "team",
+    "color": "#34A98F",
+    "base": 18460,
+    "target": 93,
+    "platforms": {
+      "soop": "inehine",
+      "youtube": "UCOhbuJ4jLBdzNtCsOE3H27A"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/in/inehine/inehine.jpg",
+    "followers": 181764,
+    "tier": "S"
+  },
+  {
+    "id": "UC-oCJP9t47v7-DmsnmXV38Q",
+    "ticker": "LILPA",
+    "name": "릴파",
+    "group": "이세계아이돌",
+    "kind": "team",
+    "color": "#D77A3D",
+    "base": 26058,
+    "target": 82,
+    "platforms": {
+      "soop": "lilpa0309",
+      "youtube": "UC-oCJP9t47v7-DmsnmXV38Q"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/li/lilpa0309/lilpa0309.jpg",
+    "followers": 422000,
+    "tier": "S"
+  },
+  {
+    "id": "UCHE7GBQVtdh-c1m3tjFdevQ",
+    "ticker": "JINGBURGER",
+    "name": "징버거",
+    "group": "이세계아이돌",
+    "kind": "team",
+    "color": "#D77A3D",
+    "base": 23153,
+    "target": 94,
+    "platforms": {
+      "soop": "jingburger1",
+      "youtube": "UCHE7GBQVtdh-c1m3tjFdevQ"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/ji/jingburger1/jingburger1.jpg",
+    "followers": 416000,
+    "tier": "S"
+  },
+  {
+    "id": "UCV9WL7sW6_KjanYkUUaIDfQ",
+    "ticker": "GOSEGU",
+    "name": "고세구",
+    "group": "이세계아이돌",
+    "kind": "team",
+    "color": "#5477B5",
+    "base": 25586,
+    "target": 91,
+    "platforms": {
+      "soop": "gosegu2",
+      "youtube": "UCV9WL7sW6_KjanYkUUaIDfQ"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/go/gosegu2/gosegu2.jpg",
+    "followers": 229792,
+    "tier": "S"
+  },
+  {
+    "id": "UCmZus3quvaA_MN4WxlH1ySQ",
+    "ticker": "ORB",
+    "name": "오브 발렌티나",
+    "group": "모네퓰레",
+    "kind": "small",
+    "color": "#9C6298",
+    "base": 3184,
+    "target": 82,
+    "platforms": {
+      "cime": "ov",
+      "youtube": "UCmZus3quvaA_MN4WxlH1ySQ"
+    },
+    "avatar": "https://streaming.cf.ci.me/assets/service/1796133903081-CwXZIY3fzz42zoFHq8lMR.png",
+    "followers": 18574,
+    "tier": "B"
+  },
+  {
+    "id": "UCOpiMTfLHECMdjJ7DZX9wrw",
+    "ticker": "MONA",
+    "name": "모로이 모나",
+    "group": "다락캐스트",
+    "kind": "small",
+    "color": "#437ED3",
+    "base": 988,
+    "target": 84,
+    "platforms": {
+      "chzzk": "f795b445d35db5ece3d1d614c1355def",
+      "youtube": "UCOpiMTfLHECMdjJ7DZX9wrw"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjA0MTNfMjgx/MDAxNzc2MDY0NTU2MTYw.vu06Bo4JID7wza53-Ff8zgTF7lCESgfnr6NmroG6cMcg.i_5dX2u_q_-eaIA_nptaZPeuINFUuJaNAdTCgpyEu3og.PNG/image.png",
+    "followers": 4537,
+    "tier": "C"
+  },
+  {
+    "id": "UCr48whguz2qOwQOq99BejnA",
+    "ticker": "NARI",
+    "name": "깅나리",
+    "group": "다락캐스트",
+    "kind": "small",
+    "color": "#408D9E",
+    "base": 1396,
+    "target": 90,
+    "platforms": {
+      "chzzk": "c9392bfbbb1e52a3d022ed9b71c4a60f",
+      "youtube": "UCr48whguz2qOwQOq99BejnA"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjAyMDFfMTIy/MDAxNzY5OTM2MTY4ODA1.u2MNm3lqIgwNUZfYD9cE-iyVbh44mRiHUxfRPTWfqC4g.7F92aZ_TQcrterhgiV4o3ae6qlT2sVP6myMxGIsxKk0g.PNG/image.png",
+    "followers": 7029,
+    "tier": "C"
+  },
+  {
+    "id": "UC7e3SdXe9lcqd9d729KDP0w",
+    "ticker": "RUSSELL",
+    "name": "캐니즈 러셀",
+    "group": "캐니즈",
+    "kind": "small",
+    "color": "#437ED3",
+    "base": 620,
+    "target": 89,
+    "platforms": {
+      "youtube": "UC7e3SdXe9lcqd9d729KDP0w"
+    },
+    "avatar": "https://yt3.googleusercontent.com/OnSU5BjD_RauPykvrW7LKeNsZVyWTK79P42jgSDKZjrMv1rEKcMW4FZW3oFgAU8UHSTDVvgEdA=s900-c-k-c0x00ffffff-no-rj",
+    "followers": 1920,
+    "tier": "D"
+  },
+  {
+    "id": "UC2cc31j_9YwXp1bm7q7Z36g",
+    "ticker": "TIA",
+    "name": "캐니즈 티아",
+    "group": "캐니즈",
+    "kind": "small",
+    "color": "#9C6298",
+    "base": 513,
+    "target": 85,
+    "platforms": {
+      "youtube": "UC2cc31j_9YwXp1bm7q7Z36g"
+    },
+    "avatar": "https://yt3.googleusercontent.com/6C-xnzso9DRliq0GQcrGkDqKB575hv6g5AhD4E4_mi_5NyFA4_UG4BEs71lP3vKFPAAuncKp=s900-c-k-c0x00ffffff-no-rj",
+    "followers": 1360,
+    "tier": "D"
+  },
+  {
+    "id": "kr-levi",
+    "ticker": "LEVI",
+    "name": "마호노 레비",
+    "group": "오르비웨이 · 아스테아",
+    "kind": "small",
+    "color": "#437ED3",
+    "base": 850,
+    "target": 84,
+    "platforms": {
+      "chzzk": "dd34d48439b7feee08b53cb4063cb0fd"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjA5MzBfOTUg/MDAxNzkwNzU2NzkxNDk5.WSiy2je3GvRtYhTQN_wNa7KMgeCsmIRNUaQ-FnacSTEg.wojwWkEtUEex93fYKPRb5_A4Jds7fhbFDZcSAlphSTkg.PNG/image.png",
+    "followers": 3341,
+    "tier": "C"
+  },
+  {
+    "id": "kr-hiki",
+    "ticker": "HIKI",
+    "name": "코오모리 히키",
+    "group": "오르비웨이 · 아스테아",
+    "kind": "small",
+    "color": "#5477B5",
+    "base": 768,
+    "target": 91,
+    "platforms": {
+      "chzzk": "cfb55fb02bdcbf17c3eb0bd756ee7762"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjA4MTJfMyAg/MDAxNzg2NDc3ODQ5Mzkz.-eoadym5nkKzEtCJi1Czr7ZD14OgCDJfzEi78crtBV8g.PDKj8BWkpPvuo-vpfVRF3Z0mRbbQ2K2ypXq1pmmJxggg.PNG/image.png",
+    "followers": 3233,
+    "tier": "C"
+  },
+  {
+    "id": "kr-beomine",
+    "ticker": "BEOMINE",
+    "name": "범이내",
+    "group": "모네퓰레",
+    "kind": "small",
+    "color": "#437ED3",
+    "base": 3066,
+    "target": 84,
+    "platforms": {
+      "cime": "ine_0917"
+    },
+    "avatar": "https://streaming.cf.ci.me/assets/service/1784819309182-FDCATMlfnPCR3lHc4TEAV.png",
+    "followers": 16154,
+    "tier": "B"
+  }
+]

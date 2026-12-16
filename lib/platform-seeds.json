@@ -1,0 +1,106 @@
+[
+  {
+    "key": "soop:cotton1217",
+    "items": [
+      {
+        "id": "soop-214429669",
+        "title": "8시 30분) 소아온 같이보기 도전 =^= (안본눈)",
+        "published": "2026-12-04T16:55:20.000Z",
+        "thumbnail": "https://videoimg.sooplive.com/php/SnapshotLoad.php?rowKey=20261204_D420A1E2_299072889_1_r",
+        "url": "https://vod.sooplive.com/player/214429669",
+        "platform": "soop"
+      },
+      {
+        "id": "soop-214346961",
+        "title": "12시) 징버거, 비챤, 고세구의 노예가 되었습니다",
+        "published": "2026-12-03T18:13:51.000Z",
+        "thumbnail": "https://videoimg.sooplive.com/php/SnapshotLoad.php?rowKey=20261203_20AE7771_299050219_3_r",
+        "url": "https://vod.sooplive.com/player/214346961",
+        "platform": "soop"
+      },
+      {
+        "id": "soop-214157207",
+        "title": "로좋소 추천 게임 해보기",
+        "published": "2026-12-01T17:13:01.000Z",
+        "thumbnail": "https://videoimg.sooplive.com/php/SnapshotLoad.php?rowKey=20261201_D0F0FD32_299002323_1_r&column=2&t=1796295415",
+        "url": "https://vod.sooplive.com/player/214157207",
+        "platform": "soop"
+      }
+    ],
+    "fetchedAt": "2026-12-06T12:53:55.146Z"
+  },
+  {
+    "key": "soop:viichan6",
+    "items": [
+      {
+        "id": "soop-214522725",
+        "title": "와우 레이드 공지쓰기",
+        "published": "2026-12-05T16:20:03.000Z",
+        "thumbnail": "https://videoimg.sooplive.com/php/SnapshotLoad.php?rowKey=20261205_635BCD6C_299097001_1_r",
+        "url": "https://vod.sooplive.com/player/214522725",
+        "platform": "soop"
+      },
+      {
+        "id": "soop-214438943",
+        "title": "잔잔뱅",
+        "published": "2026-12-04T19:14:00.000Z",
+        "thumbnail": "https://videoimg.sooplive.com/php/SnapshotLoad.php?rowKey=20261204_72E41CBF_299073457_2_r",
+        "url": "https://vod.sooplive.com/player/214438943",
+        "platform": "soop"
+      },
+      {
+        "id": "soop-214346901",
+        "title": "주르르 괴롭히기 (w. 징버거, 고세구)",
+        "published": "2026-12-03T18:13:02.000Z",
+        "thumbnail": "https://videoimg.sooplive.com/php/SnapshotLoad.php?rowKey=20261203_BC3122C2_299048773_3_r",
+        "url": "https://vod.sooplive.com/player/214346901",
+        "platform": "soop"
+      }
+    ],
+    "fetchedAt": "2026-12-06T12:53:55.146Z"
+  },
+  {
+    "key": "cime:ruvihanavi",
+    "items": [
+      {
+        "id": "cime-91360",
+        "title": "[하나비] 얏! 또요일이닷! ❤️ 파이널 판타지 레조넌스!!",
+        "published": "2026-12-05T21:09:25.605Z",
+        "thumbnail": "https://streaming.cf.ci.me/ivs/v1/406692415290/VbYJYj0aNdpj/2026/12/5/9/58/waNFK8KURnKx/media/latest_thumbnail/final.jpg",
+        "url": "https://ci.me/@ruvihanavi/vods/91360",
+        "platform": "cime"
+      }
+    ],
+    "fetchedAt": "2026-12-06T12:53:55.146Z"
+  },
+  {
+    "key": "cime:skoshism",
+    "items": [
+      {
+        "id": "cime-91571",
+        "title": "【LIVE📢】Moo Who?🐮【스코시즘】",
+        "published": "2026-12-06T12:42:08.526Z",
+        "thumbnail": "https://streaming.cf.ci.me/ivs/v1/406692415290/8EYoH54ITr06/2026/12/6/9/55/4Bg3LOfENO53/media/latest_thumbnail/final.jpg",
+        "url": "https://ci.me/@skoshism/vods/91571",
+        "platform": "cime"
+      },
+      {
+        "id": "cime-89898",
+        "title": "【LIVE📢】스코시즘 음악 청취회🎶【스코시즘】",
+        "published": "2026-11-29T12:25:31.112Z",
+        "thumbnail": "https://streaming.cf.ci.me/assets/service/1795937456743-r-A9j_glQDoV5cSli5kmp.png",
+        "url": "https://ci.me/@skoshism/vods/89898",
+        "platform": "cime"
+      },
+      {
+        "id": "cime-87688",
+        "title": "【LIVE📢】DUB NIGHT LIVE🎙️【스코시즘】",
+        "published": "2026-11-22T13:23:59.191Z",
+        "thumbnail": "https://streaming.cf.ci.me/ivs/v1/406692415290/8EYoH54ITr06/2026/11/22/10/0/2hWqzcOAlA3c/media/latest_thumbnail/final.jpg",
+        "url": "https://ci.me/@skoshism/vods/87688",
+        "platform": "cime"
+      }
+    ],
+    "fetchedAt": "2026-12-06T12:53:55.146Z"
+  }
+]

@@ -1,0 +1,38 @@
+name: Sync Korean VTuber Meme Coins
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-vtubers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Run multi-platform VTuber discovery sync
+        env:
+          HOLODEX_API_KEY: ${{ secrets.HOLODEX_API_KEY }}
+        run: node scripts/sync-vtubers.mjs
+
+      - name: Commit updated auto-catalog if changed
+        run: |
+          if git diff --quiet lib/catalog-auto.json lib/catalog-kr.json lib/featured-avatars.json lib/featured-metrics.json; then
+            echo "No new VTuber listings found."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lib/catalog-auto.json lib/catalog-kr.json lib/featured-avatars.json lib/featured-metrics.json
+          git commit -m "chore(catalog): auto-list newly discovered Korean VTubers and metrics"
+          git push
