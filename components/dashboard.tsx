@@ -99,19 +99,6 @@ const RANGES: Range[] = ['1H', '24H', '7D', '30D'];
 const RANGE_LABELS: Record<Range, string> = { '1H': '1시간', '24H': '1일', '7D': '1주', '30D': '1달' };
 const abbreviated = new Intl.NumberFormat('ko-KR', { notation: 'compact', maximumFractionDigits: 2 });
 
-const bots = [
-  ['clipchemist', '신곡 프리미어 뜨면 차트 반응이 바로 오네요. 역시 클립 화력!'],
-  ['mintoshi', '신규 데뷔 레이더에 새 버튜버가 또 자동 상장됐네요.'],
-  ['archive_owl', '방송 일정표 먼저 체크하는 게 투자 고수의 기본이죠.'],
-  ['vp_whale', '내 포트폴리오 단위는 현금이 아니라 응원봉 개수입니다.'],
-  ['fanstation', '치지직·SOOP·씨미·유튜브 전 플랫폼 버튜버를 한 화면에서 보니까 편하네요.'],
-  ['softbear', '휴방 날에는 차트도 잠잠하네요. 오시도 푹 쉬고 내일 봐요.'],
-  ['vtuber_nerd', '썸네일만 보고 매수하면 안 된다고 했는데... 그 썸네일은 못 참죠.'],
-  ['oshiwaves', '팬덤 하입 상승 중! 오늘 방송 화력 장난 아니네요.'],
-  ['luma_chatter', '데뷔 첫방송 버프로 시세가 뜨겁네요. 신규 상장 탭 자주 보게 됩니다.'],
-  ['moonlap', '최애 응원 기록 쌓는 재미로 매일 차트 구경하고 있어요.'],
-];
-
 const dayOnly = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric' });
 const humanTime = (d: string, now: number) => {
   const h = Math.max(0, Math.floor((now - Date.parse(d)) / 3600000));
@@ -281,7 +268,6 @@ export function Dashboard() {
   const [syncing, setSyncing] = useState(false);
   const [discovering, setDiscovering] = useState(false);
   const [discoveryNote, setDiscoveryNote] = useState('');
-  const [message, setMessage] = useState(0);
   const [activity, setActivity] = useState<'holdings' | 'fills'>('holdings');
 
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -337,7 +323,6 @@ export function Dashboard() {
       }
     } catch {}
     const time = setInterval(() => setNow(Date.now()), 60_000);
-    const comments = setInterval(() => setMessage((n) => n + 1), 19_000);
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -350,7 +335,6 @@ export function Dashboard() {
     window.addEventListener('keydown', onKey);
     return () => {
       clearInterval(time);
-      clearInterval(comments);
       window.removeEventListener('keydown', onKey);
     };
   }, []);
@@ -538,6 +522,53 @@ export function Dashboard() {
       }),
     ];
   }, [quotes]);
+
+  const compositeSummary = useMemo(() => {
+    const rising = quotes.filter((q) => q.a.change > 0).length;
+    const flat = quotes.filter((q) => q.a.change === 0).length;
+    const falling = quotes.filter((q) => q.a.change < 0).length;
+
+    const sample = quotes.slice(0, 40);
+    const points = 24;
+    const curve = Array.from({ length: points }, (_, idx) => {
+      if (!sample.length) return 1000;
+      let sum = 0;
+      for (const q of sample) {
+        const s = series(q.c, q.a, '24H', 24);
+        const pt = s[Math.min(s.length - 1, Math.round((idx / (points - 1)) * (s.length - 1)))];
+        sum += pt ? ((pt - q.c.base) / Math.max(1, q.c.base)) * 100 : q.a.change;
+      }
+      return 1000 * (1 + sum / sample.length / 100);
+    });
+    const minVal = Math.min(...curve);
+    const maxVal = Math.max(...curve);
+    const span = Math.max(0.5, maxVal - minVal);
+    const sparkPoints = curve
+      .map((v, i) => `${((i / (points - 1)) * 220).toFixed(1)},${(54 - ((v - minVal) / span) * 44).toFixed(1)}`)
+      .join(' ');
+
+    const agencyDefs = [
+      { label: '스텔라이브', match: (g: string) => g === '스텔라이브' },
+      { label: '이세계아이돌', match: (g: string) => g === '이세계아이돌' },
+      { label: '프로젝트아이', match: (g: string) => g.startsWith('프로젝트아이') },
+      { label: '블루점프·미츄', match: (g: string) => g === '블루점프' || g === '미츄' },
+      { label: '개인세', match: (g: string) => g === '개인세' },
+    ];
+    const agencyIndices = agencyDefs.map((def) => {
+      const groupQuotes = quotes.filter((q) => def.match(q.c.group));
+      const ch = groupQuotes.length ? groupQuotes.reduce((s, x) => s + x.a.change, 0) / groupQuotes.length : 0;
+      return { label: def.label, count: groupQuotes.length, value: 1000 * (1 + ch / 100), change: ch };
+    });
+
+    return {
+      rising,
+      flat,
+      falling,
+      sparkPoints,
+      topGainers: leaders.slice(0, 3),
+      agencyIndices,
+    };
+  }, [quotes, leaders, time]);
 
   // Global quick search results
   const globalMatches = useMemo(() => {
@@ -889,8 +920,91 @@ export function Dashboard() {
         </div>
       </section>
 
+      {/* Toss Securities PC Composite Index Board (Main Page) */}
+      <section className="toss-composite-board" id="market" aria-label="한국 버튜버 종합지수">
+        <div className="toss-composite-inner">
+          <div className="toss-composite-hero">
+            <div className="toss-composite-main">
+              <div className="toss-composite-title-row">
+                <span className="toss-composite-tag">OSHI-KR 종합지수</span>
+                <span className="toss-composite-meta">전체 {quotes.length}개 상장 버튜버 평균 지수</span>
+              </div>
+              <div className="toss-composite-value-row">
+                <strong className="toss-composite-value">
+                  {indices[0] ? indices[0].value.toFixed(2) : '1000.00'}
+                </strong>
+                <span className={'toss-composite-delta ' + ((indices[0]?.change ?? 0) >= 0 ? 'rise' : 'fall')}>
+                  {signed(indices[0]?.change ?? 0)}
+                </span>
+              </div>
+              <div className="toss-composite-breadth">
+                <span className="rise">상승 {compositeSummary.rising}</span>
+                <span>보합 {compositeSummary.flat}</span>
+                <span className="fall">하락 {compositeSummary.falling}</span>
+              </div>
+            </div>
+            <svg
+              className={'toss-composite-spark ' + ((indices[0]?.change ?? 0) >= 0 ? 'rise' : 'fall')}
+              viewBox="0 0 220 60"
+              aria-hidden="true"
+            >
+              <polyline fill="none" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" points={compositeSummary.sparkPoints} />
+            </svg>
+          </div>
+
+          <div className="toss-composite-platforms">
+            {indices.slice(1).map((idx) => (
+              <button
+                key={idx.label}
+                type="button"
+                className={'toss-plat-index-card' + (platformFilter === idx.filter ? ' active' : '')}
+                onClick={() => {
+                  setPlatformFilter(platformFilter === idx.filter ? 'all' : idx.filter);
+                  setPage(1);
+                }}
+              >
+                <span className="idx-card-name">{idx.label}</span>
+                <strong className="idx-card-val">{idx.value.toFixed(2)}</strong>
+                <span className={'idx-card-chg ' + (idx.change >= 0 ? 'rise' : 'fall')}>{signed(idx.change)}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="toss-composite-side">
+            <div className="toss-composite-subblock">
+              <span className="toss-composite-sublabel">그룹별 지수</span>
+              <div className="toss-agency-pills">
+                {compositeSummary.agencyIndices.map((ag) => (
+                  <div key={ag.label} className="toss-agency-pill">
+                    <span>{ag.label}</span>
+                    <b className={ag.change >= 0 ? 'rise' : 'fall'}>{signed(ag.change)}</b>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="toss-composite-subblock">
+              <span className="toss-composite-sublabel">오늘의 상승 TOP 3</span>
+              <div className="toss-gainer-chips">
+                {compositeSummary.topGainers.map((q) => (
+                  <button
+                    key={q.c.id}
+                    type="button"
+                    className={'toss-gainer-chip' + (q.c.ticker === c.ticker ? ' active' : '')}
+                    onClick={() => select(q.c.ticker)}
+                  >
+                    <Avatar c={q.c} size="sm" />
+                    <span className="chip-name">{q.c.name}</span>
+                    <b className={q.a.change >= 0 ? 'rise' : 'fall'}>{signed(q.a.change)}</b>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Toss Securities PC 3-Column WTS Workspace */}
-      <main className="toss-workspace" id="market">
+      <main className="toss-workspace">
         {/* Column 1: Main Stock Stage (Header + Chart + Detail Sub-tabs) */}
         <div className="toss-main-col">
           <section className="toss-card toss-stock-card" aria-label="종목 시세 및 차트">
@@ -1244,27 +1358,12 @@ export function Dashboard() {
               <div className="toss-tab-body">
                 <div className="toss-community-head">
                   <span>{c.name} 종목 커뮤니티</span>
-                  <span className="toss-muted-xs">팬덤 피드</span>
+                  <span className="toss-muted-xs">실제 팬덤 피드</span>
                 </div>
-                <div className="toss-community-list">
-                  {[0, 1, 2, 3, 4].map((j) => {
-                    const k = (message + j) % bots.length;
-                    const [nick, text] = bots[k];
-                    return (
-                      <div className="toss-post" key={nick}>
-                        <span className="toss-post-avatar" style={{ '--avatar': creators[k % creators.length].color } as React.CSSProperties}>
-                          {nick[0].toUpperCase()}
-                        </span>
-                        <div className="toss-post-body">
-                          <div className="toss-post-meta">
-                            <b>@{nick}</b>
-                            <span>방금 전</span>
-                          </div>
-                          <p>{text}</p>
-                        </div>
-                      </div>
-                    );
-                  })}
+                <div className="toss-community-empty">
+                  <MessageSquare size={22} />
+                  <strong>아직 등록된 커뮤니티 글이 없습니다</strong>
+                  <p>실제 유저 게시글 연동 전까지 샘플 또는 가상 게시글은 표시되지 않습니다.</p>
                 </div>
               </div>
             )}
