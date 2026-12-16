@@ -1,3 +1,4 @@
+import { inferAgencyAffiliation } from './agency-classifier';
 import { CHANNEL_ID, COLORS, PLATFORMS, TICKER, computeInitialBaseCents, hash, platformUrl, safeAvatarUrl, tierForBase, type Creator, type CreatorKind, type Platform } from './types';
 
 const INITIALS = ['G', 'KK', 'N', 'D', 'TT', 'R', 'M', 'B', 'PP', 'S', 'SS', '', 'J', 'JJ', 'CH', 'K', 'T', 'P', 'H'];
@@ -136,7 +137,9 @@ export function buildAutoCreator(candidate: DiscoveryCandidate, takenTickers: Se
     ? { isDebut: true, signal: (candidate.title || '신규 데뷔 감지').trim().slice(0, 120) }
     : detectDebutSignal(candidate.title, candidate.description, candidate.tags);
 
-  const kind: CreatorKind = candidate.kind || (candidate.group && candidate.group !== '개인세' ? 'small' : 'indie');
+  const inferred = !candidate.group || candidate.group === '개인세' ? inferAgencyAffiliation(cleanName) : null;
+  const resolvedGroup = inferred?.group || candidate.group?.trim().slice(0, 40) || '개인세';
+  const kind: CreatorKind = candidate.kind || inferred?.kind || (resolvedGroup !== '개인세' ? 'small' : 'indie');
   const platWeight = candidate.platform === 'cime' ? 1.8 : candidate.platform === 'soop' ? 1.65 : candidate.platform === 'chzzk' ? 0.9 : 1.0;
   const followers = Math.max(0, Math.round(candidate.followers || 0));
   const viewerReach = Math.max(0, (candidate.viewers || 0) * 35);
@@ -151,7 +154,7 @@ export function buildAutoCreator(candidate: DiscoveryCandidate, takenTickers: Se
     id,
     ticker,
     name: cleanName,
-    group: candidate.group?.trim().slice(0, 40) || '개인세',
+    group: resolvedGroup,
     color: COLORS[h % COLORS.length],
     base,
     target,

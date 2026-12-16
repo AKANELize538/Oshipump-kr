@@ -9,6 +9,7 @@ import {
   parseYouTubeSearchHtml,
 } from '../lib/discovery';
 import { GET as getSources } from '../app/api/sources/route';
+import { GET as getAvatar } from '../app/api/avatar/route';
 
 describe('auto-listing and multi-platform discovery', () => {
   it('romanizes Korean names and generates unique valid tickers', () => {
@@ -59,10 +60,11 @@ describe('auto-listing and multi-platform discovery', () => {
     expect(soop[0]).toMatchObject({ platform: 'soop', platformId: 'newvtuber1', name: '별하' });
 
     const cime = parseCimeDiscovery(
-      '<a href="/@newcime">새씨미</a>{"videos":[{"title":"신입 데뷔 티저","isAdult":false,"state":"ACTIVE","channel":{"slug":"newcime","name":"새씨미"}}]}'
+      '<a href="/@newcime/vods/999">잠 안와서 출근 전까지 뱅온</a><a href="/@newcime">새씨미</a>{"videos":[{"title":"신입 데뷔 티저","isAdult":false,"state":"ACTIVE","channel":{"slug":"newcime","name":"새씨미"}}]}'
     );
     expect(cime).toHaveLength(1);
     expect(cime[0]).toMatchObject({ platform: 'cime', platformId: 'newcime', name: '새씨미' });
+    expect(parseCimeDiscovery('<a href="/@vodonly/vods/123">방송 제목</a>')).toEqual([]);
 
     const ytHtml = `<html><script>var ytInitialData = ${JSON.stringify({
       contents: {
@@ -137,5 +139,10 @@ describe('auto-listing and multi-platform discovery', () => {
     const report = await discoverAllPlatforms(KOREAN_CATALOG, failingFetch);
     expect(report.created).toEqual([]);
     expect(report.totalScanned).toBe(0);
+  });
+
+  it('rejects untrusted avatar proxy hosts', async () => {
+    const res = await getAvatar(new Request('http://localhost/api/avatar?url=' + encodeURIComponent('https://evil.example/a.png')));
+    expect(res.status).toBe(400);
   });
 });

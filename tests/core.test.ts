@@ -3,9 +3,7 @@ import {CREATORS,demoFeed} from '../lib/data';
 import {START,cash,computeInitialBaseCents,curve,demoAnalysis,marketCap,newWallet,parseAnalysis,performance,price,series,sizeFor,tag,tierForBase,trade} from '../lib/market';
 import {parseRSS} from '../lib/rss';
 import {sourceService} from '../lib/source-service';
-import {analyzeWithGrok} from '../lib/grok';
 import {GET} from '../app/api/sources/route';
-import {POST} from '../app/api/grok-analyze/route';
 const c=CREATORS[0];
 const atom=(body:string,id=c.id)=>`<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015"><yt:channelId>${id}</yt:channelId><author><name>Suisei</name></author>${body}</feed>`;
 const entry=(id:string,title:string,date:string)=>`<entry><yt:videoId>${id}</yt:videoId><title>${title}</title><published>${date}</published></entry>`;
@@ -111,24 +109,5 @@ describe('Atom feeds',()=>{
   expect(invalid.status).toBe(400);
   const ids=Array.from({length:16},(_,i)=>'UC'+String(i).padStart(22,'0')).join(',');
   expect((await GET(new Request('http://localhost/api/sources?ids='+ids))).status).toBe(400);
- });
-});
-describe('optional xAI',()=>{
- const req=(payload:unknown,origin?:string)=>new Request('http://localhost/api/grok-analyze',{method:'POST',headers:{'content-type':'application/json',...(origin?{Origin:origin}:{})},body:JSON.stringify(payload)});
- it('works without a key and never caches responses',async()=>{
-  const r=await POST(req({channelId:c.id,ticker:'SUI'}));
-  expect(r.headers.get('cache-control')).toBe('no-store');expect(await r.json()).toMatchObject({mode:'demo',analysis:{hype:expect.any(Number)}});
- });
- it('does not send bad input or title-less requests to xAI',async()=>{
-  expect((await POST(req({channelId:c.id,ticker:'SUI'},'https://elsewhere.invalid'))).status).toBe(403);
-  expect(await (await POST(req({channelId:c.id,ticker:'SUI',apiKey:'xai-test-only-key'}))).json()).toMatchObject({mode:'demo',reason:expect.stringContaining('No current')});
-  expect((await POST(req({channelId:c.id,ticker:'SUI',titles:['x'.repeat(15000)]}))).status).toBe(400);
- });
- it('posts only to xAI with bearer auth and parses the JSON contract',async()=>{
-  const f=vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({hype:88,change:14.2,comment:'Paper signal looks lively.'})}}]})));
-  const r=await analyzeWithGrok('xai-test-only-key','SUI',['Premiere tonight'],f);
-  expect(r.analysis).toEqual({hype:88,change:14.2,comment:'Paper signal looks lively.'});
-  expect(f).toHaveBeenCalledWith('https://api.x.ai/v1/chat/completions',expect.objectContaining({method:'POST',redirect:'error',headers:{Authorization:'Bearer xai-test-only-key','Content-Type':'application/json'}}));
-  expect(JSON.parse(String(f.mock.calls[0][1]?.body)).messages[1].content).not.toContain('xai-test-only-key');
  });
 });

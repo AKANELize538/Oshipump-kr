@@ -207,7 +207,7 @@ export function parseCimeDiscovery(html: string): DiscoveryCandidate[] {
     }
   }
 
-  for (const m of html.matchAll(/href="\/@([a-z0-9_]{2,36})(?:\/[^"]*)?"[^>]*>([^<]{1,80})</gi)) {
+  for (const m of html.matchAll(/href="\/@([a-z0-9_]{2,36})"[^>]*>([^<]{1,80})</gi)) {
     const slug = m[1];
     const label = unescapeHtml(m[2]).replace(/\s+/g, ' ').trim();
     if (!CIME_SLUG_RE.test(slug) || found.has(slug)) continue;
@@ -607,6 +607,33 @@ export type DiscoveryReport = {
   scannedAt: string;
 };
 
+async function resolveAvatarForCandidate(cand: DiscoveryCandidate, fetcher: typeof fetch): Promise<string | undefined> {
+  if (cand.avatar && safeAvatarUrl(cand.avatar)) return cand.avatar;
+  try {
+    if (cand.platform === 'chzzk') {
+      const json = JSON.parse(await fetchText(`https://api.chzzk.naver.com/service/v1/channels/${cand.platformId}`, fetcher, { Accept: 'application/json' }, 4000));
+      return safeAvatarUrl(obj(obj(json).content).channelImageUrl) ?? undefined;
+    }
+    if (cand.platform === 'cime') {
+      const html = await fetchText(`https://ci.me/@${cand.platformId}`, fetcher, { Accept: 'text/html' }, 4000);
+      const og =
+        html.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i)?.[1] ||
+        html.match(/<meta[^>]+content="([^"]+)"[^>]+property="og:image"/i)?.[1];
+      return safeAvatarUrl(og) ?? undefined;
+    }
+    if (cand.platform === 'youtube') {
+      const html = await fetchText(`https://www.youtube.com/channel/${cand.platformId}`, fetcher, { Accept: 'text/html' }, 4500);
+      const og = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+      return safeAvatarUrl(og) ?? undefined;
+    }
+    if (cand.platform === 'soop') {
+      const json = JSON.parse(await fetchText(`https://chapi.sooplive.com/api/${cand.platformId}/station`, fetcher, { Accept: 'application/json' }, 4000));
+      return safeAvatarUrl(obj(json).profile_image) ?? undefined;
+    }
+  } catch {}
+  return undefined;
+}
+
 export async function discoverAllPlatforms(existing: Creator[], fetcher: typeof fetch = fetch): Promise<DiscoveryReport> {
   const errors: Partial<Record<Platform, string>> = {};
   const [chzzk, soop, cime, youtube] = await Promise.all([
@@ -660,7 +687,7 @@ export async function discoverAllPlatforms(existing: Creator[], fetcher: typeof 
     }
   }
 
-  const created: Creator[] = [];
+  const pendingNew: Array<{ key: string; cand: DiscoveryCandidate }> = [];
   const matchedExisting = new Set<string>();
   for (const [key, cand] of dedupedCandidates) {
     if (existingByPlatform.has(key)) {
@@ -669,6 +696,20 @@ export async function discoverAllPlatforms(existing: Creator[], fetcher: typeof 
       if (existingId) matchedExisting.add(existingId);
       continue;
     }
+    pendingNew.push({ key, cand });
+  }
+
+  // Ensure newly discovered creators have a verified avatar URL
+  const toResolve = pendingNew.filter((x) => !x.cand.avatar).slice(0, 18);
+  await Promise.all(
+    toResolve.map(async (item) => {
+      item.cand.avatar = await resolveAvatarForCandidate(item.cand, fetcher);
+    })
+  );
+
+  const created: Creator[] = [];
+  for (const { key, cand } of pendingNew) {
+    if (!cand.avatar || !safeAvatarUrl(cand.avatar)) continue;
     const creator = buildAutoCreator(cand, takenTickers);
     if (!creator) continue;
     existingByPlatform.add(key);

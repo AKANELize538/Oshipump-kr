@@ -4,10 +4,8 @@ import {
   CircleHelp,
   Clapperboard,
   ExternalLink,
-  FlaskConical,
   Heart,
   Link2,
-  LockKeyhole,
   MessageSquare,
   Minus,
   Moon,
@@ -16,7 +14,6 @@ import {
   Radio,
   RefreshCw,
   Search,
-  ShieldCheck,
   Snowflake,
   Sparkles,
   Sun,
@@ -29,7 +26,6 @@ import {
 import {
   CREATORS,
   CREATOR_KINDS,
-  DISCLAIMER,
   KOREAN_CATALOG,
   PLATFORMS,
   PLATFORM_LABELS,
@@ -38,11 +34,11 @@ import {
   demoFeed,
   koreanCreator,
   platformUrl,
+  safeAvatarUrl,
   tierForBase,
   type Analysis,
   type Creator,
   type CreatorKind,
-  type EventSignal,
   type Feed,
   type Platform,
 } from '../lib/data';
@@ -52,7 +48,6 @@ import {
   demoAnalysis,
   marketCap,
   newWallet,
-  parseAnalysis,
   performance,
   price,
   series,
@@ -105,16 +100,16 @@ const RANGE_LABELS: Record<Range, string> = { '1H': '1시간', '24H': '1일', '7
 const abbreviated = new Intl.NumberFormat('ko-KR', { notation: 'compact', maximumFractionDigits: 2 });
 
 const bots = [
-  ['clipchemist', '신곡 프리미어 뜨면 모의 차트 반응이 바로 오네요. 역시 클립 화력!'],
-  ['mintoshi', '신규 데뷔 레이더에 새 버튜버가 또 자동 상장됐네요. 물론 100% 가상 포인트입니다.'],
-  ['archive_owl', '방송 일정표 먼저 체크하는 게 모의 투자 고수의 기본이죠.'],
+  ['clipchemist', '신곡 프리미어 뜨면 차트 반응이 바로 오네요. 역시 클립 화력!'],
+  ['mintoshi', '신규 데뷔 레이더에 새 버튜버가 또 자동 상장됐네요.'],
+  ['archive_owl', '방송 일정표 먼저 체크하는 게 투자 고수의 기본이죠.'],
   ['vp_whale', '내 포트폴리오 단위는 현금이 아니라 응원봉 개수입니다.'],
-  ['fanstation', '치지직·SOOP·씨미·유튜브 전 플랫폼 버튜버를 한 화면에서 보니까 토스증권 같네요.'],
+  ['fanstation', '치지직·SOOP·씨미·유튜브 전 플랫폼 버튜버를 한 화면에서 보니까 편하네요.'],
   ['softbear', '휴방 날에는 차트도 잠잠하네요. 오시도 푹 쉬고 내일 봐요.'],
   ['vtuber_nerd', '썸네일만 보고 매수하면 안 된다고 했는데... 그 썸네일은 못 참죠.'],
-  ['oshiwaves', '팬덤 하입 상승 중! 실제 돈 없는 시뮬레이션이라 마음 편하게 즐기는 중.'],
-  ['luma_chatter', '데뷔 첫방송 버프로 모의 시세가 뜨겁네요. 신규 상장 탭 자주 보게 됩니다.'],
-  ['moonlap', '가상 거래소라 손실 걱정 없이 내 최애 응원 기록 쌓는 재미가 있네요.'],
+  ['oshiwaves', '팬덤 하입 상승 중! 오늘 방송 화력 장난 아니네요.'],
+  ['luma_chatter', '데뷔 첫방송 버프로 시세가 뜨겁네요. 신규 상장 탭 자주 보게 됩니다.'],
+  ['moonlap', '최애 응원 기록 쌓는 재미로 매일 차트 구경하고 있어요.'],
 ];
 
 const dayOnly = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric' });
@@ -138,20 +133,24 @@ function Logo({ christmas = false }: { christmas?: boolean }) {
 }
 
 function Avatar({ c, size = 'sm' }: { c: Creator; size?: 'sm' | 'md' | 'lg' }) {
-  const [failed, setFailed] = useState(false);
+  const [stage, setStage] = useState<0 | 1 | 2>(0);
   useEffect(() => {
-    setFailed(false);
+    setStage(0);
   }, [c.avatar]);
 
+  const src =
+    stage === 0 ? c.avatar : stage === 1 && c.avatar ? '/api/avatar?url=' + encodeURIComponent(c.avatar) : null;
+
   return (
-    <span className={'toss-avatar ' + size + (c.avatar && !failed ? ' has-img' : '')} style={{ '--avatar': c.color } as React.CSSProperties}>
-      {c.avatar && !failed ? (
+    <span className={'toss-avatar ' + size + (src ? ' has-img' : '')} style={{ '--avatar': c.color } as React.CSSProperties}>
+      {src ? (
         <img
-          src={c.avatar}
+          src={src}
           alt={c.name}
-          loading="lazy"
+          loading="eager"
+          decoding="async"
           referrerPolicy="no-referrer"
-          onError={() => setFailed(true)}
+          onError={() => setStage((s) => (s === 0 ? 1 : 2))}
         />
       ) : (
         c.ticker.slice(0, 2)
@@ -166,6 +165,7 @@ function isValidDynamicCreator(raw: unknown): raw is Creator {
   if (typeof c.id !== 'string' || !c.id || typeof c.ticker !== 'string' || !TICKER.test(c.ticker) || typeof c.name !== 'string' || !c.name.trim()) {
     return false;
   }
+  if (!safeAvatarUrl(c.avatar)) return false;
   if (!c.platforms || typeof c.platforms !== 'object') return false;
   const entries = Object.entries(c.platforms);
   return entries.length > 0 && entries.every(([p, pid]) => typeof pid === 'string' && Boolean(platformUrl(p as Platform, pid)));
@@ -248,7 +248,6 @@ export function Dashboard() {
   const [custom, setCustom] = useState<Creator[]>([]);
   const [autoListed, setAutoListed] = useState<Creator[]>([]);
   const [feeds, setFeeds] = useState<Record<string, Feed>>({});
-  const [grok, setGrok] = useState<Record<string, Analysis & { byVideo?: Record<string, EventSignal> }>>({});
   const [wallet, setWallet] = useState<Wallet>(newWallet);
 
   const [detailTab, setDetailTab] = useState<'feed' | 'signal' | 'portfolio' | 'community'>('feed');
@@ -269,22 +268,19 @@ export function Dashboard() {
   const [tradeText, setTradeText] = useState('');
   const [tradeError, setTradeError] = useState(false);
 
-  const [dialog, setDialog] = useState<'channel' | 'grok' | null>(null);
+  const [dialog, setDialog] = useState<'channel' | null>(null);
   const [dialogTab, setDialogTab] = useState<'catalog' | 'url'>('url');
   const [channel, setChannel] = useState('');
   const [catalogQuery, setCatalogQuery] = useState('');
   const [ticker, setTicker] = useState('');
   const [urlInput, setUrlInput] = useState('');
   const [urlBusy, setUrlBusy] = useState(false);
-  const [key, setKey] = useState('');
   const [modalError, setModalError] = useState('');
 
   const [refresh, setRefresh] = useState(0);
   const [syncing, setSyncing] = useState(false);
   const [discovering, setDiscovering] = useState(false);
   const [discoveryNote, setDiscoveryNote] = useState('');
-  const [analysisBusy, setAnalysisBusy] = useState(false);
-  const [signalNote, setSignalNote] = useState('');
   const [message, setMessage] = useState(0);
   const [activity, setActivity] = useState<'holdings' | 'fills'>('holdings');
 
@@ -329,6 +325,17 @@ export function Dashboard() {
     } catch {}
     setNow(Date.now());
     setReady(true);
+    try {
+      if (!sessionStorage.getItem('oshi-visit-tracked')) {
+        sessionStorage.setItem('oshi-visit-tracked', '1');
+        fetch('/api/track', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'visit', referrer: document.referrer || '' }),
+          keepalive: true,
+        }).catch(() => {});
+      }
+    } catch {}
     const time = setInterval(() => setNow(Date.now()), 60_000);
     const comments = setInterval(() => setMessage((n) => n + 1), 19_000);
     const onKey = (e: KeyboardEvent) => {
@@ -503,10 +510,10 @@ export function Dashboard() {
     () =>
       creators.map((c) => {
         const feed = feeds[c.id] || demoFeed(c.id, time),
-          a = grok[c.id] || demoAnalysis(c, feed, time);
+          a: Analysis = demoAnalysis(c, feed, time);
         return { c, feed, a, p: price(c, a.change) };
       }),
-    [creators, feeds, grok, time]
+    [creators, feeds, time]
   );
 
   const current = quotes.find((x) => x.c.ticker === selected) || quotes[0];
@@ -603,9 +610,14 @@ export function Dashboard() {
     setSelected(t);
     setQty('');
     setTradeText('');
-    setSignalNote('');
     setSearchOpen(false);
     setGlobalSearch('');
+    fetch('/api/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'stock', ticker: t }),
+      keepalive: true,
+    }).catch(() => {});
   };
   const switchSide = (s: Fill['side']) => {
     setSide(s);
@@ -620,10 +632,9 @@ export function Dashboard() {
   };
   const dismiss = () => {
     setDialog(null);
-    setKey('');
     setModalError('');
   };
-  const open = (d: 'channel' | 'grok') => {
+  const open = (d: 'channel') => {
     setModalError('');
     setDialog(d);
   };
@@ -690,53 +701,6 @@ export function Dashboard() {
     }
   }
 
-  async function analyze(e: FormEvent) {
-    e.preventDefault();
-    if (analysisBusy) return;
-    const secret = key.trim();
-    if (!/^xai-[A-Za-z0-9_-]{10,250}$/.test(secret)) return setModalError('유효한 xAI API 키를 입력해 주세요.');
-    if (feed.status === 'demo' || !feed.items.length) return setModalError('이 종목의 공개 활동이 아직 없어서 xAI에 요청하지 않았어요.');
-    setAnalysisBusy(true);
-    dismiss();
-    setSignalNote('공개 활동을 Grok AI로 분석하고 있어요…');
-    try {
-      const r = await fetch('/api/grok-analyze', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ apiKey: secret, channelId: c.id, ticker: c.ticker, titles: feed.items.map((v) => v.title) }),
-        cache: 'no-store',
-        signal: AbortSignal.timeout(22_000),
-      });
-      const d = await r.json(),
-        value = parseAnalysis(d.analysis);
-      if (r.ok && d.mode === 'grok' && value) {
-        const byVideo: Record<string, EventSignal> = {};
-        feed.items.forEach((v, i) => {
-          const t = value.tags?.[i];
-          if (t) byVideo[v.id] = t;
-        });
-        setGrok((g) => ({ ...g, [c.id]: { ...value, byVideo } }));
-        setSignalNote('$' + c.ticker + ' 종목에 Grok AI 분석이 적용됐어요.');
-      } else {
-        setGrok((g) => {
-          const n = { ...g };
-          delete n[c.id];
-          return n;
-        });
-        setSignalNote(d.reason || 'Grok을 사용할 수 없어 데모 분석으로 유지해요.');
-      }
-    } catch {
-      setGrok((g) => {
-        const n = { ...g };
-        delete n[c.id];
-        return n;
-      });
-      setSignalNote('Grok을 사용할 수 없어 데모 분석으로 유지해요.');
-    } finally {
-      setAnalysisBusy(false);
-    }
-  }
-
   function execute(e: FormEvent) {
     e.preventDefault();
     const r = trade(wallet, c.ticker, p, side, quantity);
@@ -748,7 +712,7 @@ export function Dashboard() {
     setWallet(r.wallet);
     setQty('');
     setTradeError(false);
-    setTradeText(`${c.name} ($${c.ticker}) ${quantity}주 ${side === 'buy' ? '모의 구매' : '모의 판매'} 체결 · ${cash(quantity * p)} VP`);
+    setTradeText(`${c.name} ($${c.ticker}) ${quantity}주 ${side === 'buy' ? '구매' : '판매'} 체결 · ${cash(quantity * p)} VP`);
   }
 
   const catalogChoices = useMemo(() => {
@@ -860,9 +824,6 @@ export function Dashboard() {
           </div>
 
           <div className="toss-header-right">
-            <span className="toss-sim-badge" title={DISCLAIMER}>
-              <ShieldCheck size={14} /> 모의투자
-            </span>
             <button className="toss-btn ghost" type="button" disabled={discovering} onClick={() => void runDiscovery(true)}>
               <Radar size={15} className={discovering ? 'spin' : ''} />
               <span>{discovering ? '스캔 중' : '데뷔 스캔'}</span>
@@ -991,7 +952,7 @@ export function Dashboard() {
                   <b>{formatAudience(c.followers)}</b>
                 </div>
                 <div>
-                  <span>모의 시가총액</span>
+                  <span>시가총액</span>
                   <b>{abbreviated.format(marketCap(p))} VP</b>
                 </div>
                 <div>
@@ -1039,7 +1000,7 @@ export function Dashboard() {
                 <span>
                   <Zap size={14} /> 팬덤 목표 달성률 ({a.hype} / {c.target})
                 </span>
-                <b>{curvePct === 100 ? '목표 달성 🎉' : `${curvePct}% · 실제 토큰 발행 없음`}</b>
+                <b>{curvePct === 100 ? '목표 달성 🎉' : `${curvePct}%`}</b>
               </div>
               <div className="toss-progress-track">
                 <div className={'toss-progress-fill ' + (a.change >= 0 ? 'rise' : 'fall')} style={{ width: curvePct + '%' }} />
@@ -1054,7 +1015,7 @@ export function Dashboard() {
                 <Radio size={15} /> 활동 피드
               </button>
               <button type="button" role="tab" aria-selected={detailTab === 'signal'} onClick={() => setDetailTab('signal')}>
-                <Sparkles size={15} /> 팬덤 신호 · AI
+                <Sparkles size={15} /> 팬덤 신호
               </button>
               <button type="button" role="tab" aria-selected={detailTab === 'portfolio'} onClick={() => setDetailTab('portfolio')}>
                 <WalletIcon size={15} /> 내 투자 ({Object.keys(wallet.positions).length})
@@ -1096,8 +1057,7 @@ export function Dashboard() {
                 {latest.length ? (
                   <div className="toss-video-grid">
                     {latest.map(({ v, entry }) => {
-                      const aiTag = grok[entry.c.id]?.byVideo?.[v.id],
-                        s = aiTag || tag(v.title),
+                      const s = tag(v.title),
                         plat = v.platform;
                       const status = plat ? entry.feed.sources?.[plat] : 'demo';
                       const labelKo = s === 'Bullish' ? '호재' : s === 'Bearish' ? '주의' : '중립';
@@ -1162,7 +1122,7 @@ export function Dashboard() {
               <div className="toss-tab-body toss-signal-view">
                 <div className="toss-signal-hero">
                   <div className="toss-signal-score">
-                    <span className="toss-muted-xs">{grok[c.id] ? 'GROK AI 분석' : '실시간 활동 시그널'}</span>
+                    <span className="toss-muted-xs">실시간 활동 시그널</span>
                     <div>
                       <strong>{a.hype}</strong>
                       <span> / 100</span>
@@ -1170,18 +1130,9 @@ export function Dashboard() {
                   </div>
                   <div className="toss-signal-copy">
                     <p>“{a.comment}”</p>
-                    <small>공개 업로드 빈도와 제목 키워드를 기반으로 계산한 시뮬레이션 지표예요.</small>
+                    <small>공개 활동 빈도와 제목 키워드를 기반으로 계산한 팬덤 지표예요.</small>
                   </div>
-                  <button className="toss-btn primary-soft" type="button" disabled={analysisBusy} onClick={() => open('grok')}>
-                    <Sparkles size={15} />
-                    <span>{analysisBusy ? '분석 중…' : 'Grok AI로 정밀 분석'}</span>
-                  </button>
                 </div>
-                {signalNote && (
-                  <p className="toss-signal-note" role="status">
-                    {signalNote}
-                  </p>
-                )}
               </div>
             )}
 
@@ -1189,7 +1140,7 @@ export function Dashboard() {
               <div className="toss-tab-body" id="portfolio">
                 <div className="toss-portfolio-grid">
                   <div>
-                    <span>총 가상 자산</span>
+                    <span>총 자산</span>
                     <strong>{cash(totals.equity)} VP</strong>
                   </div>
                   <div>
@@ -1252,7 +1203,7 @@ export function Dashboard() {
                       </table>
                     </div>
                   ) : (
-                    <div className="toss-empty-box">아직 보유한 종목이 없어요. 우측 주문창에서 첫 모의 주문을 해보세요.</div>
+                    <div className="toss-empty-box">아직 보유한 종목이 없어요. 우측 주문창에서 첫 주문을 해보세요.</div>
                   )
                 ) : wallet.fills.length ? (
                   <div className="toss-table-wrap">
@@ -1293,7 +1244,7 @@ export function Dashboard() {
               <div className="toss-tab-body">
                 <div className="toss-community-head">
                   <span>{c.name} 종목 커뮤니티</span>
-                  <span className="toss-muted-xs">가상 팬덤 시뮬레이션 피드</span>
+                  <span className="toss-muted-xs">팬덤 피드</span>
                 </div>
                 <div className="toss-community-list">
                   {[0, 1, 2, 3, 4].map((j) => {
@@ -1307,7 +1258,7 @@ export function Dashboard() {
                         <div className="toss-post-body">
                           <div className="toss-post-meta">
                             <b>@{nick}</b>
-                            <span>방금 전 · 모의 채팅</span>
+                            <span>방금 전</span>
                           </div>
                           <p>{text}</p>
                         </div>
@@ -1327,7 +1278,7 @@ export function Dashboard() {
           <section className="toss-card toss-order-card">
             <div className="toss-card-head">
               <h2>주문하기</h2>
-              <span className="toss-muted-xs">가상 포인트 전용</span>
+              <span className="toss-muted-xs">VP 전용</span>
             </div>
 
             <div className="toss-order-tabs" role="tablist">
@@ -1352,7 +1303,7 @@ export function Dashboard() {
             <form onSubmit={execute} className="toss-order-form">
               <div className="toss-order-row">
                 <span>주문 유형</span>
-                <b>모의 시장가</b>
+                <b>시장가</b>
               </div>
               <div className="toss-order-row">
                 <span>현재가</span>
@@ -1424,10 +1375,6 @@ export function Dashboard() {
                 </p>
               )}
             </form>
-
-            <div className="toss-order-disclaimer">
-              <LockKeyhole size={12} /> 실제 금전·암호화폐 거래 없는 브라우저 모의투자
-            </div>
           </section>
 
           {/* Compact Selected Holding Summary */}
@@ -1624,135 +1571,110 @@ export function Dashboard() {
           <div className="toss-footer-left">
             <Logo christmas={isChristmas} />
             <p>
-              독립 팬 프로젝트 · 크리에이터 및 방송 플랫폼과 공식 제휴하지 않습니다. ({DISCLAIMER})
+              독립 팬 프로젝트 · 크리에이터 및 방송 플랫폼과 공식 제휴하지 않습니다.
             </p>
           </div>
-          <span className="toss-footer-pill">
-            <FlaskConical size={14} /> 100% 가상 포인트 시뮬레이션
-          </span>
+          <div className="toss-footer-right">
+            <small className="toss-footer-sim-note">이 투자는 모의투자입니다.</small>
+            <a className="toss-admin-link" href="/admin">
+              관리자
+            </a>
+          </div>
         </div>
       </footer>
 
       {/* Modal Dialog */}
       <dialog ref={dialogRef} className="toss-dialog" onClose={dismiss} onCancel={dismiss} aria-labelledby="dialog-title">
         <div className="toss-dialog-head">
-          <h2 id="dialog-title">{dialog === 'grok' ? 'Grok AI 정밀 분석' : '버튜버 종목 상장 · 추가'}</h2>
+          <h2 id="dialog-title">버튜버 종목 상장 · 추가</h2>
           <button className="toss-icon-btn" type="button" onClick={dismiss} aria-label="닫기">
             <X size={18} />
           </button>
         </div>
-        {dialog === 'channel' ? (
-          <>
-            <p className="toss-dialog-desc">치지직 · SOOP · 씨미 · 유튜브 채널 주소를 입력하면 실제 공개 채널을 확인해 즉시 밈 코인으로 상장해요.</p>
-            <div className="toss-dialog-tabs">
-              <button
-                type="button"
-                aria-pressed={dialogTab === 'url'}
-                onClick={() => {
-                  setDialogTab('url');
-                  setModalError('');
-                }}
-              >
-                <Link2 size={14} /> URL로 즉시 상장
-              </button>
-              <button
-                type="button"
-                aria-pressed={dialogTab === 'catalog'}
-                onClick={() => {
-                  setDialogTab('catalog');
-                  setModalError('');
-                }}
-              >
-                카탈로그 커스텀 ({creators.length})
-              </button>
+        <p className="toss-dialog-desc">치지직 · SOOP · 씨미 · 유튜브 채널 주소를 입력하면 실제 공개 채널을 확인해 즉시 밈 코인으로 상장해요.</p>
+        <div className="toss-dialog-tabs">
+          <button
+            type="button"
+            aria-pressed={dialogTab === 'url'}
+            onClick={() => {
+              setDialogTab('url');
+              setModalError('');
+            }}
+          >
+            <Link2 size={14} /> URL로 즉시 상장
+          </button>
+          <button
+            type="button"
+            aria-pressed={dialogTab === 'catalog'}
+            onClick={() => {
+              setDialogTab('catalog');
+              setModalError('');
+            }}
+          >
+            카탈로그 커스텀 ({creators.length})
+          </button>
+        </div>
+        {dialogTab === 'url' ? (
+          <form onSubmit={addByUrl} className="toss-dialog-form">
+            <label>
+              플랫폼 채널 주소 또는 ID
+              <input
+                autoFocus
+                value={urlInput}
+                onChange={(e) => setUrlInput(e.target.value)}
+                placeholder="https://chzzk.naver.com/... · ci.me/@... · youtube.com/@..."
+                maxLength={200}
+                required
+              />
+            </label>
+            <div className="toss-dialog-info">
+              <CircleHelp size={16} /> 공개 채널을 확인한 뒤 자동으로 티커를 생성해 거래소에 상장합니다.
             </div>
-            {dialogTab === 'url' ? (
-              <form onSubmit={addByUrl} className="toss-dialog-form">
-                <label>
-                  플랫폼 채널 주소 또는 ID
-                  <input
-                    autoFocus
-                    value={urlInput}
-                    onChange={(e) => setUrlInput(e.target.value)}
-                    placeholder="https://chzzk.naver.com/... · ci.me/@... · youtube.com/@..."
-                    maxLength={200}
-                    required
-                  />
-                </label>
-                <div className="toss-dialog-info">
-                  <CircleHelp size={16} /> 공개 채널을 확인한 뒤 자동으로 티커를 생성해 거래소에 상장합니다.
-                </div>
-                {modalError && (
-                  <p className="toss-dialog-error" role="alert">
-                    {modalError}
-                  </p>
-                )}
-                <button className="toss-order-cta buy" disabled={urlBusy}>
-                  {urlBusy ? '채널 확인 중…' : '확인 후 즉시 상장하기'}
-                </button>
-              </form>
-            ) : (
-              <form onSubmit={add} className="toss-dialog-form">
-                <label>
-                  목록 필터
-                  <input value={catalogQuery} onChange={(e) => setCatalogQuery(e.target.value)} placeholder="이름·그룹 필터 (예: 스텔라이브, 개인세)" />
-                </label>
-                <label>
-                  크리에이터 선택
-                  <select
-                    value={channel}
-                    onChange={(e) => {
-                      setChannel(e.target.value);
-                      const choice = creators.find((v) => v.id === e.target.value);
-                      if (choice) setTicker(choice.ticker);
-                    }}
-                    required
-                  >
-                    <option value="">크리에이터 선택 ({catalogChoices.length}개 표시)</option>
-                    {catalogChoices.map((v) => (
-                      <option key={v.id} value={v.id}>
-                        {v.name} · {v.group} (${v.ticker})
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  모의 티커
-                  <input value={ticker} onChange={(e) => setTicker(e.target.value.toUpperCase())} placeholder="OSHI" maxLength={11} required />
-                </label>
-                {modalError && (
-                  <p className="toss-dialog-error" role="alert">
-                    {modalError}
-                  </p>
-                )}
-                <button className="toss-order-cta buy">관심 종목 추가</button>
-              </form>
+            {modalError && (
+              <p className="toss-dialog-error" role="alert">
+                {modalError}
+              </p>
             )}
-          </>
+            <button className="toss-order-cta buy" disabled={urlBusy}>
+              {urlBusy ? '채널 확인 중…' : '확인 후 즉시 상장하기'}
+            </button>
+          </form>
         ) : (
-          <>
-            <p className="toss-dialog-desc">
-              <b>
-                {c.name} (${c.ticker})
-              </b>
-              의 최근 공개 활동 제목을 xAI Grok으로 분석합니다. 키 없이도 기본 분석은 항상 동작합니다.
-            </p>
-            <form onSubmit={analyze} className="toss-dialog-form">
-              <label>
-                xAI API 키
-                <input autoFocus type="password" spellCheck={false} autoComplete="off" value={key} placeholder="xai-…" onChange={(e) => setKey(e.target.value)} maxLength={255} required />
-              </label>
-              <div className="toss-dialog-info">
-                <LockKeyhole size={16} /> API 키는 저장되거나 기록되지 않으며 1회 분석 요청에만 사용됩니다.
-              </div>
-              {modalError && (
-                <p className="toss-dialog-error" role="alert">
-                  {modalError}
-                </p>
-              )}
-              <button className="toss-order-cta sell">Grok으로 1회 분석 요청</button>
-            </form>
-          </>
+          <form onSubmit={add} className="toss-dialog-form">
+            <label>
+              목록 필터
+              <input value={catalogQuery} onChange={(e) => setCatalogQuery(e.target.value)} placeholder="이름·그룹 필터 (예: 스텔라이브, 개인세)" />
+            </label>
+            <label>
+              크리에이터 선택
+              <select
+                value={channel}
+                onChange={(e) => {
+                  setChannel(e.target.value);
+                  const choice = creators.find((v) => v.id === e.target.value);
+                  if (choice) setTicker(choice.ticker);
+                }}
+                required
+              >
+                <option value="">크리에이터 선택 ({catalogChoices.length}개 표시)</option>
+                {catalogChoices.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {v.name} · {v.group} (${v.ticker})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              티커
+              <input value={ticker} onChange={(e) => setTicker(e.target.value.toUpperCase())} placeholder="OSHI" maxLength={11} required />
+            </label>
+            {modalError && (
+              <p className="toss-dialog-error" role="alert">
+                {modalError}
+              </p>
+            )}
+            <button className="toss-order-cta buy">관심 종목 추가</button>
+          </form>
         )}
       </dialog>
     </div>
