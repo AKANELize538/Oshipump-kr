@@ -13006,7 +13006,7 @@
     "group": "개인세",
     "kind": "indie",
     "color": "#bc9aff",
-    "base": 221,
+    "base": 222,
     "target": 81,
     "platforms": {
       "chzzk": "eae50063b4de2d4125f8096c2f92ce5e"
@@ -13016,7 +13016,7 @@
     "isDebut": true,
     "discoveredAt": "2026-12-16T23:45:51.103Z",
     "debutSignal": "밑바닥에서 기어올라가고 싶은 버미육의 데뷔 전 적응기 8회차 / 우타이테 노래 월드컵 하기",
-    "followers": 21
+    "followers": 22
   },
   {
     "id": "auto-chzzk-f36320c432d9f06095ce2cfbbf681c26",
@@ -14271,5 +14271,996 @@
     "autoListed": true,
     "isDebut": false,
     "discoveredAt": "2026-12-16T23:45:51.105Z"
+  },
+  {
+    "id": "auto-chzzk-da35ec447e4fc3a0438a0888c0a3e61c",
+    "ticker": "FABE8",
+    "name": "8Fabe8 페브",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#bc9aff",
+    "base": 258,
+    "target": 92,
+    "platforms": {
+      "chzzk": "da35ec447e4fc3a0438a0888c0a3e61c"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjAyMjBfNzYg/MDAxNzcxNTc1Mzc1NzQz.Jw8XCBuUwNfJVvKPRR9pm1kdgW-t3yk7uVcfuYzgj2og.1AF1Sw4U1CEloWmC5gAtoxVwDnr7pXGrKTnQEEnMMoQg.PNG/image.png",
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.483Z",
+    "followers": 210
+  },
+  {
+    "id": "auto-chzzk-6a5c9efa23f7f2b921f666ef736fd394",
+    "ticker": "MERORODING",
+    "name": "메로로딩",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#bc9aff",
+    "base": 252,
+    "target": 87,
+    "platforms": {
+      "chzzk": "6a5c9efa23f7f2b921f666ef736fd394"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjA4MjhfMjEg/MDAxNzg3ODg4MTIxODI2.z53GDs0STxeCQoT_FcIWgzBOwwWR2ub9XY7fPXjy5sMg.mDOCO87_xiJ6MJ8P5T_Uf6_rI2JiH7BtihYgr080DaEg.PNG/image.png",
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": true,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "debutSignal": "[신입] 데뷔 100일 기념 자주 오지 않는 노래 재롱잔치 (진짜 재롱잔치)",
+    "followers": 174
+  },
+  {
+    "id": "auto-chzzk-f00f6d46ecc6d735b96ecf376b9e5212",
+    "ticker": "NINIA",
+    "name": "니니아",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f8a5ce",
+    "base": 3604,
+    "target": 83,
+    "platforms": {
+      "chzzk": "f00f6d46ecc6d735b96ecf376b9e5212"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjEyMDdfMTEw/MDAxNzk2NjM2OTE0MjMx.QQdctiBsWcYTEsAxV2WkgAtThMTMIBK7r7fsnMLvhnIg._0LB3GavERoZIvy19iLlw7i1mRM0XaUTzndL1McXTY4g.JPEG/image.jpg",
+    "tier": "B",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 45154
+  },
+  {
+    "id": "auto-chzzk-aa66ed6da9e203c26807c0cd3579983a",
+    "ticker": "SUZU",
+    "name": "스즈 SUZU",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f3c384",
+    "base": 4181,
+    "target": 94,
+    "platforms": {
+      "chzzk": "aa66ed6da9e203c26807c0cd3579983a"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNTEwMjRfMjEg/MDAxNzYxMzExNzg1MTgy.S2oCjElahThRB4Uraz3toarmMfy4xy9btLtvaYPkhEwg.uPsKfPNI65wH44HLztnpMSawtIvRoaEiRGQi0eHgluUg.PNG/image.png",
+    "tier": "B",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 55269
+  },
+  {
+    "id": "auto-chzzk-79e2928a3fad4b8200f33c3dee6799dc",
+    "ticker": "SOLSSI",
+    "name": "솔씨",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#a2b9ff",
+    "base": 1327,
+    "target": 83,
+    "platforms": {
+      "chzzk": "79e2928a3fad4b8200f33c3dee6799dc"
+    },
+    "avatar": "https://nng-phinf.pstatic.net/MjAyNjA5MjZfMjk3/MDAxNzkwNDI2ODMwNTY1.ds2gNl-datcFtxsh-hIgo4xA97LzxxyF5g8Yc8Rc7OEg.SampoalVJnAjDOBWZRNufrUCYWjhJY-2EWCfOReOpQYg.PNG/image.png",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": true,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "debutSignal": "서울 야방",
+    "followers": 8932
+  },
+  {
+    "id": "auto-soop-muse0116",
+    "ticker": "MUSE",
+    "name": "뮤즈_MUSE",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f3c384",
+    "base": 8023,
+    "target": 89,
+    "platforms": {
+      "soop": "muse0116"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/mu/muse0116/muse0116.jpg",
+    "tier": "A",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 26416
+  },
+  {
+    "id": "auto-soop-nwd1113",
+    "ticker": "UKKULTTEOK",
+    "name": "우꿀떡",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#9ce9cc",
+    "base": 240,
+    "target": 80,
+    "platforms": {
+      "soop": "nwd1113"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/nw/nwd1113/nwd1113.jpg",
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": true,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "debutSignal": "데뷔 | 드디어 데뷔하는 날.. 할 얘기가 많습니다",
+    "followers": 150
+  },
+  {
+    "id": "auto-soop-tadka56",
+    "ticker": "YANGJIRAP",
+    "name": "양지랖",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#bc9aff",
+    "base": 3125,
+    "target": 83,
+    "platforms": {
+      "soop": "tadka56"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/ta/tadka56/tadka56.jpg",
+    "tier": "B",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 7294
+  },
+  {
+    "id": "auto-soop-rkdmsdl782",
+    "ticker": "HANARYEON",
+    "name": "한아련",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f3c384",
+    "base": 5511,
+    "target": 92,
+    "platforms": {
+      "soop": "rkdmsdl782"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/rk/rkdmsdl782/rkdmsdl782.jpg",
+    "tier": "B",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 14334
+  },
+  {
+    "id": "auto-soop-sunza1122",
+    "ticker": "POPO",
+    "name": "ㆍ포포ㆍ",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f3c384",
+    "base": 3058,
+    "target": 84,
+    "platforms": {
+      "soop": "sunza1122"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/su/sunza1122/sunza1122.jpg",
+    "tier": "B",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 10179
+  },
+  {
+    "id": "auto-soop-yaya1787",
+    "ticker": "HONYANG2",
+    "name": "호냥2",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f8a5ce",
+    "base": 1936,
+    "target": 92,
+    "platforms": {
+      "soop": "yaya1787"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/ya/yaya1787/yaya1787.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 2888
+  },
+  {
+    "id": "auto-soop-lina0108",
+    "ticker": "LINYA",
+    "name": "리냐_LINYA",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#a2b9ff",
+    "base": 4545,
+    "target": 90,
+    "platforms": {
+      "soop": "lina0108"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/li/lina0108/lina0108.jpg",
+    "tier": "B",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 12546
+  },
+  {
+    "id": "auto-soop-moolchoco",
+    "ticker": "MULCHOKO",
+    "name": "물초코",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f8a5ce",
+    "base": 5323,
+    "target": 89,
+    "platforms": {
+      "soop": "moolchoco"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/mo/moolchoco/moolchoco.jpg",
+    "tier": "B",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 18490
+  },
+  {
+    "id": "auto-soop-dptclzn00",
+    "ticker": "ETCHIKU",
+    "name": "엣치쿠",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#bc9aff",
+    "base": 1678,
+    "target": 90,
+    "platforms": {
+      "soop": "dptclzn00"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/dp/dptclzn00/dptclzn00.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 2027
+  },
+  {
+    "id": "auto-soop-cjstkdbsl3",
+    "ticker": "KKANGDAMBI",
+    "name": "깡담비",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f3c384",
+    "base": 7787,
+    "target": 82,
+    "platforms": {
+      "soop": "cjstkdbsl3"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/cj/cjstkdbsl3/cjstkdbsl3.jpg",
+    "tier": "B",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 27147
+  },
+  {
+    "id": "auto-soop-habbang2",
+    "ticker": "HAPPANG",
+    "name": "하빵",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f8a5ce",
+    "base": 1731,
+    "target": 92,
+    "platforms": {
+      "soop": "habbang2"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/ha/habbang2/habbang2.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 2726
+  },
+  {
+    "id": "auto-soop-litz0404",
+    "ticker": "LITZ",
+    "name": "리츠_LITZ",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f3c384",
+    "base": 2099,
+    "target": 92,
+    "platforms": {
+      "soop": "litz0404"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/li/litz0404/litz0404.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 2876
+  },
+  {
+    "id": "auto-soop-kwakchunshik",
+    "ticker": "GWAKCHUNSI",
+    "name": "곽춘식",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#a2b9ff",
+    "base": 4602,
+    "target": 82,
+    "platforms": {
+      "soop": "kwakchunshik"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/kw/kwakchunshik/kwakchunshik.jpg",
+    "tier": "B",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 17554
+  },
+  {
+    "id": "auto-soop-mingkymya",
+    "ticker": "IRUHUI",
+    "name": "이루희",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#bc9aff",
+    "base": 2352,
+    "target": 86,
+    "platforms": {
+      "soop": "mingkymya"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/mi/mingkymya/mingkymya.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 4191
+  },
+  {
+    "id": "auto-soop-apple100l",
+    "ticker": "HANJARI",
+    "name": "한자리♪",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#bc9aff",
+    "base": 1460,
+    "target": 84,
+    "platforms": {
+      "soop": "apple100l"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/ap/apple100l/apple100l.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 1764
+  },
+  {
+    "id": "auto-soop-mint616",
+    "ticker": "IMMINTEU",
+    "name": "임민트♥",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#a2b9ff",
+    "base": 3622,
+    "target": 85,
+    "platforms": {
+      "soop": "mint616"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/mi/mint616/mint616.jpg",
+    "tier": "B",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 10272
+  },
+  {
+    "id": "auto-soop-yutae3",
+    "ticker": "YUTAE",
+    "name": "유태",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f8a5ce",
+    "base": 2128,
+    "target": 91,
+    "platforms": {
+      "soop": "yutae3"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/yu/yutae3/yutae3.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 3252
+  },
+  {
+    "id": "auto-soop-hikicomoring",
+    "ticker": "HIKI2",
+    "name": "히키☆",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#9ce9cc",
+    "base": 2634,
+    "target": 92,
+    "platforms": {
+      "soop": "hikicomoring"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/hi/hikicomoring/hikicomoring.jpg",
+    "tier": "B",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 4009
+  },
+  {
+    "id": "auto-soop-slvmdpdy",
+    "ticker": "NIPEU",
+    "name": "니프_",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#bc9aff",
+    "base": 2367,
+    "target": 94,
+    "platforms": {
+      "soop": "slvmdpdy"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/sl/slvmdpdy/slvmdpdy.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 3638
+  },
+  {
+    "id": "auto-soop-yaliyalia",
+    "ticker": "IELRI",
+    "name": "이엘리",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#bc9aff",
+    "base": 1433,
+    "target": 91,
+    "platforms": {
+      "soop": "yaliyalia"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/ya/yaliyalia/yaliyalia.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 2678
+  },
+  {
+    "id": "auto-soop-bsd030",
+    "ticker": "YUSODAM",
+    "name": "유소담",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#bc9aff",
+    "base": 1427,
+    "target": 92,
+    "platforms": {
+      "soop": "bsd030"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/bs/bsd030/bsd030.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 2007
+  },
+  {
+    "id": "auto-soop-songchiro",
+    "ticker": "CHYUROMI",
+    "name": "츄로미",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f3c384",
+    "base": 642,
+    "target": 82,
+    "platforms": {
+      "soop": "songchiro"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/so/songchiro/songchiro.jpg",
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 421
+  },
+  {
+    "id": "auto-soop-yuzurisime",
+    "ticker": "YUME",
+    "name": "유메_YUME",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f3c384",
+    "base": 767,
+    "target": 83,
+    "platforms": {
+      "soop": "yuzurisime"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/yu/yuzurisime/yuzurisime.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 574
+  },
+  {
+    "id": "auto-soop-ryuiseul",
+    "ticker": "RYUISEUL",
+    "name": "류이슬",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#9ce9cc",
+    "base": 410,
+    "target": 93,
+    "platforms": {
+      "soop": "ryuiseul"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/ry/ryuiseul/ryuiseul.jpg",
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 265
+  },
+  {
+    "id": "auto-soop-battlebasa",
+    "ticker": "MINGJINNEU",
+    "name": "밍진느",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f3c384",
+    "base": 996,
+    "target": 85,
+    "platforms": {
+      "soop": "battlebasa"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/ba/battlebasa/battlebasa.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.484Z",
+    "followers": 1159
+  },
+  {
+    "id": "auto-soop-hichicho",
+    "ticker": "KIKO",
+    "name": "키코_____",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#bc9aff",
+    "base": 936,
+    "target": 92,
+    "platforms": {
+      "soop": "hichicho"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/hi/hichicho/hichicho.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 875
+  },
+  {
+    "id": "auto-soop-zuijjang",
+    "ticker": "NYANGMIDAN",
+    "name": "냥미당",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#a2b9ff",
+    "base": 1336,
+    "target": 82,
+    "platforms": {
+      "soop": "zuijjang"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/zu/zuijjang/zuijjang.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 1851
+  },
+  {
+    "id": "auto-soop-gome0901",
+    "ticker": "GOMI",
+    "name": "고미__",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#a2b9ff",
+    "base": 1687,
+    "target": 91,
+    "platforms": {
+      "soop": "gome0901"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/go/gome0901/gome0901.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 2094
+  },
+  {
+    "id": "auto-soop-arong0106",
+    "ticker": "IRU",
+    "name": "이루♥",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#bc9aff",
+    "base": 704,
+    "target": 83,
+    "platforms": {
+      "soop": "arong0106"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/ar/arong0106/arong0106.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 474
+  },
+  {
+    "id": "auto-soop-rimpu42",
+    "ticker": "CHEURI",
+    "name": "츠리ㆅ",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f3c384",
+    "base": 510,
+    "target": 89,
+    "platforms": {
+      "soop": "rimpu42"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/ri/rimpu42/rimpu42.jpg",
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 328
+  },
+  {
+    "id": "auto-soop-yuri3340",
+    "ticker": "PANDAYUL",
+    "name": "판다율",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f8a5ce",
+    "base": 1279,
+    "target": 82,
+    "platforms": {
+      "soop": "yuri3340"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/yu/yuri3340/yuri3340.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 1385
+  },
+  {
+    "id": "auto-soop-esoongem",
+    "ticker": "MAKI",
+    "name": "마키!",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f3c384",
+    "base": 372,
+    "target": 94,
+    "platforms": {
+      "soop": "esoongem"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/es/esoongem/esoongem.jpg",
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 196
+  },
+  {
+    "id": "auto-soop-cowlsrjs5",
+    "ticker": "HAYURIN",
+    "name": "하유린_",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#9ce9cc",
+    "base": 1871,
+    "target": 89,
+    "platforms": {
+      "soop": "cowlsrjs5"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/co/cowlsrjs5/cowlsrjs5.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 3252
+  },
+  {
+    "id": "auto-soop-wjdfogur98",
+    "ticker": "DAEWOLHYAN",
+    "name": "대월향",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#a2b9ff",
+    "base": 4486,
+    "target": 93,
+    "platforms": {
+      "soop": "wjdfogur98"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/wj/wjdfogur98/wjdfogur98.jpg",
+    "tier": "B",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 19968
+  },
+  {
+    "id": "auto-soop-alsgurdl761",
+    "ticker": "PPEULRORA",
+    "name": "#쁠로라",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#a2b9ff",
+    "base": 427,
+    "target": 92,
+    "platforms": {
+      "soop": "alsgurdl761"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/al/alsgurdl761/alsgurdl761.jpg",
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 225
+  },
+  {
+    "id": "auto-soop-ppi1013",
+    "ticker": "PPI",
+    "name": "삐",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#9ce9cc",
+    "base": 371,
+    "target": 91,
+    "platforms": {
+      "soop": "ppi1013"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/pp/ppi1013/ppi1013.jpg",
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 109
+  },
+  {
+    "id": "auto-soop-sabaehi",
+    "ticker": "SABAEHI",
+    "name": "사배히",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#9ce9cc",
+    "base": 347,
+    "target": 91,
+    "platforms": {
+      "soop": "sabaehi"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/sa/sabaehi/sabaehi.jpg",
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 56
+  },
+  {
+    "id": "auto-soop-gqgdbfl13",
+    "ticker": "JJUA",
+    "name": "☆쭈아",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#a2b9ff",
+    "base": 1114,
+    "target": 93,
+    "platforms": {
+      "soop": "gqgdbfl13"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/gq/gqgdbfl13/gqgdbfl13.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 1517
+  },
+  {
+    "id": "auto-soop-hasinyang",
+    "ticker": "KKUNGUMA",
+    "name": "꾼구마",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f8a5ce",
+    "base": 1402,
+    "target": 84,
+    "platforms": {
+      "soop": "hasinyang"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/ha/hasinyang/hasinyang.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 2246
+  },
+  {
+    "id": "auto-soop-slendyharu",
+    "ticker": "SLENDYHARU",
+    "name": "SlendyHaru",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#bc9aff",
+    "base": 449,
+    "target": 84,
+    "platforms": {
+      "soop": "slendyharu"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/sl/slendyharu/slendyharu.jpg",
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 30
+  },
+  {
+    "id": "auto-soop-evolaska",
+    "ticker": "SARANGHAND",
+    "name": "사랑한dei",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f3c384",
+    "base": 528,
+    "target": 83,
+    "platforms": {
+      "soop": "evolaska"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/ev/evolaska/evolaska.jpg",
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 41
+  },
+  {
+    "id": "auto-soop-haezza111",
+    "ticker": "HAEJJAO",
+    "name": "해짜:o",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f8a5ce",
+    "base": 787,
+    "target": 86,
+    "platforms": {
+      "soop": "haezza111"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/ha/haezza111/haezza111.jpg",
+    "tier": "C",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 990
+  },
+  {
+    "id": "auto-soop-jabam2",
+    "ticker": "JABAM",
+    "name": "자밤",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f8a5ce",
+    "base": 260,
+    "target": 83,
+    "platforms": {
+      "soop": "jabam2"
+    },
+    "avatar": "https://profile.img.sooplive.com/LOGO/ja/jabam2/jabam2.jpg",
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "followers": 45
+  },
+  {
+    "id": "auto-cime-thatyou",
+    "ticker": "KIMDAECHYU",
+    "name": "킴대츄",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#a2b9ff",
+    "base": 140,
+    "target": 91,
+    "platforms": {
+      "cime": "thatyou"
+    },
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "avatar": "https://streaming.cf.ci.me/assets/service/1794945390811-BPPL8nUQfxVBZ1ZA7EzFk.png",
+    "followers": 6
+  },
+  {
+    "id": "auto-cime-karcade",
+    "ticker": "KEIORAKSIL",
+    "name": "안녕하세요 고전게임 방송 케이오락실입니다.",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#bc9aff",
+    "base": 159,
+    "target": 88,
+    "platforms": {
+      "cime": "karcade"
+    },
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "avatar": "https://streaming.cf.ci.me/assets/service/1789861846287-Q44Hj-HnE6MoTWG0_h32j.jpg",
+    "followers": 22
+  },
+  {
+    "id": "auto-cime-southloader",
+    "ticker": "V1ILCHA2",
+    "name": "쁘띠플래닛 1일차! 💚",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#f3c384",
+    "base": 136,
+    "target": 89,
+    "platforms": {
+      "cime": "southloader"
+    },
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "avatar": "https://streaming.cf.ci.me/assets/service/1795591833359-sGXJXA2gNLm72tZeSw_73.png",
+    "followers": 6
+  },
+  {
+    "id": "auto-cime-saranghandei",
+    "ticker": "X60",
+    "name": "우리 친구해요! (o´〰&#x60;o)♡Let&#x27;s be friends!",
+    "group": "개인세",
+    "kind": "indie",
+    "color": "#9ce9cc",
+    "base": 492,
+    "target": 91,
+    "platforms": {
+      "cime": "saranghandei"
+    },
+    "tier": "D",
+    "autoListed": true,
+    "isDebut": false,
+    "discoveredAt": "2026-12-17T04:39:01.485Z",
+    "avatar": "https://streaming.cf.ci.me/assets/service/1788914404825-rWdQgd9zKQNhKIbwGosnj.png",
+    "followers": 779
   }
 ]
